@@ -275,6 +275,7 @@ html[lang="he"] .hero h1 { letter-spacing: 0; }
   color: var(--soft);
   margin-bottom: 1rem;
   max-width: 46ch;
+  text-wrap: balance;
 }
 .headline-note {
   display: block;

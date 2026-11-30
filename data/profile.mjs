@@ -1,5 +1,6 @@
 // Single source of truth for every fact and number on webplace.co.il.
-// Source: Amir-Cabili-CV-2026.pdf. Do not add facts that are not in the CV.
+// Source: the detailed October CV (old Amir-Cabili-CV-2026.pdf, in git history) plus the full-stack CV that is now the download.
+// Do not add facts that are in neither CV.
 //
 // Text fields are { en, he }. In Hebrew strings, wrap left-to-right runs that
 // contain arrows or mixed symbols in [[...]] so they render in the right order.
@@ -36,11 +37,11 @@ export const profile = {
   identity: {
     name: t("Amir Cabili", "אמיר קבילי"),
     headline: t(
-      "Front-End Tech Lead · Senior Angular Engineer · AI / LLM Integration",
-      "מפתח פרונט-אנד בכיר (Tech Lead) · Angular · אינטגרציית AI / LLM"
+      "Senior Front-End & Full-Stack Developer\u00a0· AI\u00a0/\u00a0LLM Integration",
+      "מפתח פרונט-אנד ו-Full-Stack בכיר\u00a0· אינטגרציית AI\u00a0/\u00a0LLM"
     ),
     /** Small note shown after the headline in the hero (not in the CV header line). */
-    headlineNote: t("Hands-on back end: Node.js · Express · PostgreSQL", "ניסיון מעשי בצד השרת: Node.js · Express · PostgreSQL"),
+    headlineNote: t("Angular · React · Node.js · PostgreSQL", "[[Angular · React · Node.js · PostgreSQL]]"),
     location: t("Tel Aviv, Israel", "תל אביב, ישראל"),
     phone: "+972-54-690-2616",
     phoneHref: "tel:+972546902616",
@@ -51,16 +52,17 @@ export const profile = {
       frontuna: { url: "https://frontuna.com/", label: "frontuna.com" },
     },
     languages: t("Hebrew (native), English (full professional)", "עברית (שפת אם), אנגלית (רמה מקצועית מלאה)"),
+    citizenship: t("EU citizenship (Poland)", "אזרחות אירופית (פולין)"),
     cvFile: "Amir-Cabili-CV-2026.pdf",
     siteUrl: "https://www.webplace.co.il/",
   },
 
   summary: t(
-    "Front-end tech lead with 9+ years of production Angular, from AngularJS to Angular 22, across cybersecurity, fintech and banking (HUB Security, eToro, Discount Bank), with hands-on back-end experience in Node.js, Express, REST APIs, PostgreSQL and MongoDB. Lead a 4-engineer team and shipped LLM-powered workflows that cut new-screen delivery time by ~30%. Founder of Frontuna.com, an AI UI generator for 4 frameworks that I built solo end to end (Angular front end, Node.js/Express API, PostgreSQL), with 500+ users and 5,000+ generations.",
-    "מפתח פרונט-אנד בכיר (Tech Lead) עם 9+ שנות Angular בייצור, מ-AngularJS ועד Angular 22, בתחומי סייבר, פינטק ובנקאות (HUB Security, eToro, בנק דיסקונט), עם ניסיון מעשי גם בצד השרת: Node.js, ‏Express, ‏REST APIs, ‏PostgreSQL ו-MongoDB. מנחה צוות של 4 מהנדסים, ומסרתי תהליכי עבודה מבוססי LLM שקיצרו את זמן המסירה של מסך חדש בכ-30%. מייסד Frontuna.com, מחולל ממשקים מבוסס AI ל-4 פריימוורקים שבניתי לבד מקצה לקצה (פרונט-אנד ב-Angular, ‏API ב-Node.js/Express ו-PostgreSQL), עם 500+ משתמשים ו-5,000+ יצירות."
+    "Senior front-end and full-stack developer with 9+ years of production Angular, from AngularJS to Angular 22, across cybersecurity, fintech and banking (HUB Security, eToro, Discount Bank). Full-stack with Node.js, Express, REST APIs, PostgreSQL and MongoDB. Guided a 4-engineer team and shipped LLM-powered workflows that cut new-screen delivery time by ~30%. Founder of Frontuna.com, an AI UI generator for 4 frameworks that I built solo end to end (Angular front end, Node.js/Express API, PostgreSQL), with 500+ users and 5,000+ generations.",
+    "מפתח פרונט-אנד ו-Full-Stack בכיר עם 9+ שנות Angular בייצור, מ-AngularJS ועד Angular 22, בתחומי סייבר, פינטק ובנקאות (HUB Security, eToro, בנק דיסקונט). ‏Full-Stack עם Node.js, ‏Express, ‏REST APIs, ‏PostgreSQL ו-MongoDB. הנחיתי צוות של 4 מהנדסים ומסרתי תהליכי עבודה מבוססי LLM שקיצרו את זמן המסירה של מסך חדש בכ-30%. מייסד Frontuna.com, מחולל ממשקים מבוסס AI ל-4 פריימוורקים שבניתי לבד מקצה לקצה (פרונט-אנד ב-Angular, ‏API ב-Node.js/Express ו-PostgreSQL), עם 500+ משתמשים ו-5,000+ יצירות."
   ),
 
-  /** Hero stack line: front-end core first, then the back-end work it sits on. All from the CV skills list. */
+  /** Hero stack line: front-end core first, then the full-stack side. All from the CV skills list. */
   heroStack: {
     front: ["Angular", "TypeScript", "RxJS", "React", "Next.js"],
     back: ["Node.js", "Express", "REST APIs", "PostgreSQL", "MongoDB", "Google Cloud Run"],
@@ -162,51 +164,15 @@ export const profile = {
     { label: t("Banking", "בנקאות"), detail: t("Aman Group · Discount Bank", "Aman Group · בנק דיסקונט"), roleId: "aman" },
     { label: t("Fintech", "פינטק"), detail: t("eToro", "eToro"), roleId: "etoro" },
     { label: t("Cybersecurity", "סייבר"), detail: t("HUB Security", "HUB Security"), roleId: "hub" },
-    { label: t("AI SaaS", "AI SaaS"), detail: t("Frontuna", "Frontuna"), since: t("since 2025, alongside HUB", "מאז 2025, במקביל ל-HUB"), roleId: "frontuna", sinceOnly: true },
+    { label: t("AI SaaS", "AI SaaS"), detail: t("Frontuna", "Frontuna"), since: t("since 2025", "מאז 2025"), roleId: "frontuna", sinceOnly: true },
   ],
 
   experience: /** @type {Role[]} */ ([
     {
-      id: "hub",
-      company: t("HUB Cyber Security (Hub Security)", "HUB Cyber Security ‏(Hub Security)"),
-      title: t("Senior Front-End Developer (Tech Lead)", "מפתח פרונט-אנד בכיר (Tech Lead)"),
-      context: t("Cybersecurity, B2B enterprise · Tel Aviv", "סייבר, B2B ארגוני · תל אביב"),
-      start: "2024-04",
-      end: null,
-      dates: t("Apr 2024 – Present", "אפריל 2024 – היום"),
-      url: "https://hubsecurity.com/",
-      bullets: [
-        t(
-          "Lead front-end architecture for 3 B2B security web applications (Angular 20 → 22, TypeScript, Signals, standalone components), guiding a team of 4 engineers through bi-weekly releases.",
-          "מוביל את ארכיטקטורת הפרונט-אנד של 3 יישומי ווב לאבטחת מידע ב-B2B ‏([[Angular 20 → 22, TypeScript, Signals, standalone components]]), ומנחה צוות של 4 מהנדסים בשחרורים דו-שבועיים."
-        ),
-        t(
-          "Designed and shipped a reusable AI-integration layer on the OpenAI API — streaming, prompt versioning, fallbacks and output validation — embedded in all 3 applications, automating analyst workflows and cutting manual review time by ~40%.",
-          "תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API — סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי ובדיקת פלט — המשולבת בכל 3 היישומים, מבצעת אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%."
-        ),
-        t(
-          "Rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing average delivery of a new screen by ~30% across 20+ features.",
-          "הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה הממוצע של מסך חדש בכ-30% על פני 20+ פיצ׳רים."
-        ),
-        t(
-          "Migrated 15+ modules to standalone components and Signals with OnPush change detection, shrinking the initial bundle by ~25% and improving page load by ~35%.",
-          "העברתי 15+ מודולים לקומפוננטות standalone ול-Signals עם OnPush, הקטנתי את החבילה הראשונית בכ-25% ושיפרתי את זמן טעינת העמוד בכ-35%."
-        ),
-        t(
-          "Introduced unit and E2E quality gates in CI, raising front-end test coverage from ~20% to 70% and reducing production UI defects by ~30%.",
-          "הכנסתי שערי איכות של בדיקות יחידה ו-E2E ל-CI, העליתי את כיסוי הבדיקות בפרונט-אנד מכ-20% ל-70% והפחתתי תקלות ממשק בייצור בכ-30%."
-        ),
-        t(
-          "Mentor 3 developers through 30+ code reviews a month and own front-end architecture decisions (state management, shared component library, LLM integration pattern), partnering with product, design, back-end and security teams on every release.",
-          "מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות ארכיטקטורת הפרונט-אנד (ניהול מצב, ספריית קומפוננטות משותפת, תבנית אינטגרציית LLM), בשיתוף צוותי מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
-        ),
-      ],
-    },
-    {
       id: "frontuna",
       company: t("Frontuna.com", "Frontuna.com"),
-      title: t("Founder & Sole Engineer", "מייסד ומהנדס יחיד"),
-      context: t("AI UI-component & landing-page generator · side venture, freemium SaaS", "מחולל קומפוננטות ודפי נחיתה מבוסס AI · מיזם צד, SaaS בשיטת freemium"),
+      title: t("Founder & Full-Stack Engineer", "מייסד ומהנדס Full-Stack"),
+      context: t("AI UI-component & landing-page generator · independent product, freemium SaaS", "מחולל קומפוננטות ודפי נחיתה מבוסס AI · מוצר עצמאי, SaaS בשיטת freemium"),
       start: "2025-01",
       end: null,
       dates: t("2025 – Present", "2025 – היום"),
@@ -231,6 +197,42 @@ export const profile = {
         t(
           "Ran go-to-market across 4 channels (Product Hunt, Reddit, Reddit Ads, X) with end-to-end affiliate tracking, using an agentic workflow (Claude Code subagents, hooks, MCP) to ship 100+ releases as a single engineer.",
           "הובלתי יציאה לשוק ב-4 ערוצים ‏(Product Hunt, Reddit, Reddit Ads, X) עם מעקב שותפים מקצה לקצה, ובעזרת תהליך עבודה אייג׳נטי ‏([[Claude Code subagents, hooks, MCP]]) מסרתי 100+ גרסאות כמהנדס יחיד."
+        ),
+      ],
+    },
+    {
+      id: "hub",
+      company: t("HUB Cyber Security (Hub Security)", "HUB Cyber Security ‏(Hub Security)"),
+      title: t("Senior Front-End Developer", "מפתח פרונט-אנד בכיר"),
+      context: t("Cybersecurity, B2B enterprise · Tel Aviv", "סייבר, B2B ארגוני · תל אביב"),
+      start: "2024-04",
+      end: "2026-08",
+      dates: t("Apr 2024 – Aug 2026", "אפריל 2024 – אוגוסט 2026"),
+      url: "https://hubsecurity.com/",
+      bullets: [
+        t(
+          "Led front-end architecture for 3 B2B security web applications (Angular 20 → 22, TypeScript, Signals, standalone components), guiding a team of 4 engineers through bi-weekly releases.",
+          "הובלתי את ארכיטקטורת הפרונט-אנד של 3 יישומי ווב לאבטחת מידע ב-B2B ‏([[Angular 20 → 22, TypeScript, Signals, standalone components]]), והנחיתי צוות של 4 מהנדסים בשחרורים דו-שבועיים."
+        ),
+        t(
+          "Designed and shipped a reusable AI-integration layer on the OpenAI API — streaming, prompt versioning, fallbacks and output validation — embedded in all 3 applications, automating analyst workflows and cutting manual review time by ~40%.",
+          "תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API — סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי ובדיקת פלט — ששולבה בכל 3 היישומים, ביצעה אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%."
+        ),
+        t(
+          "Rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing average delivery of a new screen by ~30% across 20+ features.",
+          "הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה הממוצע של מסך חדש בכ-30% על פני 20+ פיצ׳רים."
+        ),
+        t(
+          "Migrated 15+ modules to standalone components and Signals with OnPush change detection, shrinking the initial bundle by ~25% and improving page load by ~35%.",
+          "העברתי 15+ מודולים לקומפוננטות standalone ול-Signals עם OnPush, הקטנתי את החבילה הראשונית בכ-25% ושיפרתי את זמן טעינת העמוד בכ-35%."
+        ),
+        t(
+          "Introduced unit and E2E quality gates in CI, raising front-end test coverage from ~20% to 70% and reducing production UI defects by ~30%.",
+          "הכנסתי שערי איכות של בדיקות יחידה ו-E2E ל-CI, העליתי את כיסוי הבדיקות בפרונט-אנד מכ-20% ל-70% והפחתתי תקלות ממשק בייצור בכ-30%."
+        ),
+        t(
+          "Mentored 3 developers through 30+ code reviews a month and owned front-end architecture decisions (state management, shared component library, LLM integration pattern), partnering with product, design, back-end and security teams on every release.",
+          "הייתי מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות ארכיטקטורת הפרונט-אנד (ניהול מצב, ספריית קומפוננטות משותפת, תבנית אינטגרציית LLM), בשיתוף צוותי מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
         ),
       ],
     },
@@ -285,13 +287,17 @@ export const profile = {
     {
       id: "matrix",
       company: t("Matrix Digital (Matrix Israel)", "Matrix Digital ‏(Matrix Israel)"),
-      title: t("Senior Web Client Developer", "מפתח צד-לקוח בכיר"),
+      title: t("Front-End & Full-Stack Developer", "מפתח פרונט-אנד ו-Full-Stack"),
       context: t("IT services · Tel Aviv", "שירותי IT · תל אביב"),
       start: "2016-08",
       end: "2017-07",
       dates: t("Aug 2016 – Jul 2017", "אוגוסט 2016 – יולי 2017"),
       url: "https://www.matrix.co.il/",
       bullets: [
+        t(
+          "Front-end and full-stack development on the El Al and Pikud HaOref (Home Front Command) websites.",
+          "פיתוח פרונט-אנד ו-Full-Stack באתרים של אל על ופיקוד העורף."
+        ),
         t(
           "Delivered 10+ client web projects (HTML/SCSS, JavaScript, Bootstrap, .NET/C# back ends) for enterprise clients.",
           "מסרתי 10+ פרויקטי ווב ללקוחות ארגוניים ‏([[HTML/SCSS, JavaScript, Bootstrap, .NET/C#]] בצד השרת)."
@@ -309,8 +315,8 @@ export const profile = {
   ai: {
     paragraphs: [
       t(
-        "At HUB Security I design AI capabilities as part of the product architecture rather than treating the model as a standalone feature. I integrate OpenAI APIs through secure backend services and design the surrounding system — prompt workflows, structured model interactions, copilots, AI-assisted UI generation, automation, validation, observability, and resilient user experiences.",
-        "ב-HUB Security אני מעצב יכולות AI כחלק מארכיטקטורת המוצר ולא כמודל שעומד בפני עצמו. אני משלב ממשקי OpenAI דרך שירותי בק-אנד מאובטחים, ומעצב את המערכת סביבם — תהליכי פרומפטים, אינטראקציות מובנות עם המודל, קופיילוטים, יצירת ממשק בסיוע AI, אוטומציה, ולידציה, נצפות, וחוויות משתמש עמידות."
+        "At HUB Security I designed AI capabilities as part of the product architecture rather than treating the model as a standalone feature. I integrated OpenAI APIs through secure backend services and designed the surrounding system — prompt workflows, structured model interactions, copilots, AI-assisted UI generation, automation, validation, observability, and resilient user experiences.",
+        "ב-HUB Security עיצבתי יכולות AI כחלק מארכיטקטורת המוצר ולא כמודל שעומד בפני עצמו. שילבתי ממשקי OpenAI דרך שירותי בק-אנד מאובטחים, ועיצבתי את המערכת סביבם — תהליכי פרומפטים, אינטראקציות מובנות עם המודל, קופיילוטים, יצירת ממשק בסיוע AI, אוטומציה, ולידציה, נצפות, וחוויות משתמש עמידות."
       ),
       t(
         "The architecture assumes that AI is non-deterministic and can be slow, unavailable, or return an unusable result. Model calls therefore sit behind controlled service boundaries with authentication, rate limits, validation, error handling, and explicit response contracts. The UI is designed around those realities, with loading, timeout, retry, review, fallback, and non-AI paths where the product requires them.",
@@ -337,9 +343,9 @@ export const profile = {
     {
       id: "hub",
       h: t("HUB Cyber Security by the numbers", "HUB Cyber Security במספרים"),
-      lede: t("Senior Front-End Developer (Tech Lead) · Apr 2024 – Present", "מפתח פרונט-אנד בכיר (Tech Lead) · אפריל 2024 – היום"),
+      lede: t("Senior Front-End Developer · Apr 2024 – Aug 2026", "מפתח פרונט-אנד בכיר · אפריל 2024 – אוגוסט 2026"),
       tiles: [
-        { value: "3", label: t("B2B security web applications I lead front-end architecture for", "יישומי ווב לאבטחת מידע ב-B2B שאני מוביל בהם את ארכיטקטורת הפרונט-אנד") },
+        { value: "3", label: t("B2B security web applications I led front-end architecture for", "יישומי ווב לאבטחת מידע ב-B2B שהובלתי בהם את ארכיטקטורת הפרונט-אנד") },
         { value: "~40%", label: t("less manual review time with the AI-integration layer", "פחות זמן בדיקה ידנית בזכות שכבת אינטגרציית ה-AI") },
         { value: "~35%", label: t("faster page load after migrating 15+ modules to Signals", "טעינת עמוד מהירה יותר אחרי העברת 15+ מודולים ל-Signals") },
         { value: "~30%", label: t("fewer production UI defects with CI quality gates", "פחות תקלות ממשק בייצור בזכות שערי איכות ב-CI") },
@@ -415,7 +421,7 @@ export const profile = {
       items: ["Jasmine/Karma", "Jest", "Cypress", "Playwright", "Code review", "CI quality gates"],
     },
     {
-      group: t("Back-End & Cloud", "בק-אנד וענן"),
+      group: t("Full-Stack & Cloud", "Full-Stack וענן"),
       items: ["Node.js", "Express", "REST APIs", "PostgreSQL (Prisma, Neon)", "MongoDB", "Google Cloud Run", "Vercel", "AWS", "Kubernetes", "CI/CD (GitHub Actions, Jenkins)"],
     },
     {
@@ -449,8 +455,8 @@ export const profile = {
     {
       q: t("What does AI integration mean in your work?", "מה המשמעות של אינטגרציית AI בעבודה שלך?"),
       a: t(
-        "At HUB Security I designed and shipped a reusable AI-integration layer on the OpenAI API — streaming, prompt versioning, fallbacks and output validation — embedded in all 3 applications. It automates analyst workflows and cut manual review time by ~40%. I also rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing new-screen delivery time by ~30%.",
-        "ב-HUB Security תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API — סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי ובדיקת פלט — המשולבת בכל 3 היישומים. היא מבצעת אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%. בנוסף הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה של מסך חדש בכ-30%."
+        "At HUB Security I designed and shipped a reusable AI-integration layer on the OpenAI API — streaming, prompt versioning, fallbacks and output validation — embedded in all 3 applications. It automated analyst workflows and cut manual review time by ~40%. I also rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing new-screen delivery time by ~30%.",
+        "ב-HUB Security תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API — סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי ובדיקת פלט — ששולבה בכל 3 היישומים. היא ביצעה אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%. בנוסף הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה של מסך חדש בכ-30%."
       ),
     },
     {
@@ -461,10 +467,10 @@ export const profile = {
       ),
     },
     {
-      q: t("What does tech-lead work include for you?", "מה כוללת עבודת ה-Tech Lead שלך?"),
+      q: t("How do you work with teams and on architecture?", "איך אתה עובד עם צוותים ועל ארכיטקטורה?"),
       a: t(
-        "I lead front-end architecture for 3 B2B applications and a team of 4 engineers on bi-weekly releases. I mentor 3 developers through 30+ code reviews a month and own the front-end decisions — state management, the shared component library and the LLM integration pattern — working with product, design, back-end and security on every release.",
-        "אני מוביל את ארכיטקטורת הפרונט-אנד של 3 יישומי B2B ומנחה צוות של 4 מהנדסים בשחרורים דו-שבועיים. אני מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות הפרונט-אנד — ניהול מצב, ספריית הקומפוננטות המשותפת ותבנית אינטגרציית ה-LLM — בשיתוף מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
+        "At HUB Security I led front-end architecture for 3 B2B applications and guided a team of 4 engineers on bi-weekly releases. I mentored 3 developers through 30+ code reviews a month and owned the front-end decisions — state management, the shared component library and the LLM integration pattern — working with product, design, back-end and security on every release.",
+        "ב-HUB Security הובלתי את ארכיטקטורת הפרונט-אנד של 3 יישומי B2B והנחיתי צוות של 4 מהנדסים בשחרורים דו-שבועיים. הייתי מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות הפרונט-אנד — ניהול מצב, ספריית הקומפוננטות המשותפת ותבנית אינטגרציית ה-LLM — בשיתוף מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
       ),
     },
     {
@@ -517,10 +523,10 @@ export const ui = {
   },
   kpiAria: t("Headline numbers", "מספרים מרכזיים"),
   stackFront: t("Front-end", "פרונט-אנד"),
-  stackBack: t("Back-end & data", "צד שרת ונתונים"),
+  stackBack: t("Full-stack", "Full-Stack"),
   impact: {
     h: t("Measured impact across roles", "השפעה מדודה לאורך התפקידים"),
-    lede: t("Before and after, from my CV. Each row has its own scale.", "לפני ואחרי, מתוך קורות החיים. לכל שורה סקאלה משלה."),
+    lede: t("Before and after. Each row has its own scale.", "לפני ואחרי. לכל שורה סקאלה משלה."),
     before: t("Before", "לפני"),
     after: t("After", "אחרי"),
     higher: t("higher is better", "גבוה יותר עדיף"),
@@ -563,18 +569,19 @@ export const ui = {
   qa: { h: t("Frequently asked questions", "שאלות נפוצות") },
   call: {
     h: t("Get in touch", "יצירת קשר"),
-    lede: t("Open to senior front-end, tech-lead and AI-integration roles. Tel Aviv, remote-friendly.", "פתוח לתפקידי פרונט-אנד בכיר, Tech Lead ואינטגרציית AI. תל אביב, גם מרחוק."),
+    lede: t("Open to senior front-end, full-stack and AI-integration roles. Tel Aviv, remote-friendly.", "פתוח לתפקידי פרונט-אנד בכיר, Full-Stack ואינטגרציית AI. תל אביב, גם מרחוק."),
     email: t("Email", "מייל"),
     phone: t("Phone", "טלפון"),
     location: t("Location", "מיקום"),
     languages: t("Languages", "שפות"),
+    citizenship: t("Citizenship", "אזרחות"),
   },
   meta: {
-    title: t("Amir Cabili — Front-End Tech Lead · Angular 22 · Node.js · AI Integration", "אמיר קבילי — מפתח פרונט-אנד בכיר (Tech Lead) · Angular 22 · Node.js · אינטגרציית AI"),
+    title: t("Amir Cabili — Senior Front-End & Full-Stack Developer · Angular · Node.js · AI", "אמיר קבילי — מפתח פרונט-אנד ו-Full-Stack בכיר · Angular · Node.js · AI"),
     description: t(
-      "Front-end tech lead, 9+ years of production Angular (AngularJS to Angular 22) for cybersecurity, fintech and banking. Hands-on with Node.js, Express and PostgreSQL. AI/LLM integration. Tel Aviv.",
-      "מפתח פרונט-אנד בכיר (Tech Lead), 9+ שנות Angular בייצור (מ-AngularJS ועד Angular 22) בסייבר, פינטק ובנקאות. ניסיון מעשי ב-Node.js, ‏Express ו-PostgreSQL. אינטגרציית AI/LLM. תל אביב."
+      "Senior front-end and full-stack developer. 9+ years of production Angular for cybersecurity, fintech and banking. Node.js, Express, PostgreSQL, AI/LLM. Tel Aviv.",
+      "מפתח פרונט-אנד ו-Full-Stack בכיר. ‏9+ שנות Angular בייצור (מ-AngularJS ועד Angular 22) בסייבר, פינטק ובנקאות. Node.js, ‏Express ו-PostgreSQL. אינטגרציית AI/LLM. תל אביב."
     ),
-    ogImageAlt: t("Amir Cabili — Front-End Tech Lead, Angular 22, AI integration", "אמיר קבילי — מפתח פרונט-אנד בכיר (Tech Lead), Angular 22, אינטגרציית AI"),
+    ogImageAlt: t("Amir Cabili — Senior Front-End & Full-Stack Developer, AI integration", "אמיר קבילי — מפתח פרונט-אנד ו-Full-Stack בכיר, אינטגרציית AI"),
   },
 };

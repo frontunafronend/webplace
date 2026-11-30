@@ -21,7 +21,7 @@ const tileIcon = (name) => `<span class="tile-ic">${icon(name)}</span>`;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const BUILD_DATE = new Date();
-const ASSET_V = "5"; // bump to bust caches for css/js
+const ASSET_V = "6"; // bump to bust caches for css/js
 
 // ---------- text helpers ----------
 
@@ -82,7 +82,7 @@ function head(lang) {
     "@type": "Person",
     name: P.identity.name.en,
     alternateName: P.identity.name.he,
-    jobTitle: "Front-End Tech Lead",
+    jobTitle: "Senior Front-End & Full-Stack Developer",
     description: P.summary.en,
     url: `${SITE}/`,
     email: `mailto:${P.identity.email}`,
@@ -162,7 +162,7 @@ function hero(lang) {
     <section class="sec sec-cover" id="cover" data-title="${attr(U.nav.cover, lang)}">
       <div class="hero">
         <div class="hero-copy">
-          <p class="place">${html(id.location, lang)} · ${html(id.languages, lang)}</p>
+          <p class="place">${html(id.location, lang)} · ${html(id.languages, lang)} · ${html(id.citizenship, lang)}</p>
           <h1>${html(id.name, lang)}</h1>
           <p class="headline">${html(id.headline, lang)} <span class="headline-note">${html(id.headlineNote, lang)}</span></p>
           <dl class="stack">
@@ -432,6 +432,7 @@ function contact(lang) {
           <div><dt>Frontuna</dt><dd><a href="${id.links.frontuna.url}" target="_blank" rel="noopener" dir="ltr">${esc(id.links.frontuna.label)}</a></dd></div>
           <div><dt>${html(C.location, lang)}</dt><dd>${html(id.location, lang)}</dd></div>
           <div><dt>${html(C.languages, lang)}</dt><dd>${html(id.languages, lang)}</dd></div>
+          <div><dt>${html(C.citizenship, lang)}</dt><dd>${html(id.citizenship, lang)}</dd></div>
         </dl>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:${id.email}?subject=${subject}">${html(U.emailButton, lang)}</a>
@@ -466,7 +467,7 @@ function og() {
 body{width:1200px;height:630px;background:radial-gradient(900px 520px at 10% 0%,rgba(47,72,98,.55),transparent 60%),#0a1018;color:#e6edf4;font-family:A,sans-serif;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
 .bar{width:6px;height:150px;background:#6f93b3;border-radius:9px;position:absolute;left:52px;top:80px}
 h1{font-size:84px;line-height:1;letter-spacing:-.02em;color:#f2f6fa}
-p.h{font-size:32px;color:#b7c6d6;margin-top:22px;font-weight:700}
+p.h{font-size:32px;color:#b7c6d6;margin-top:22px;font-weight:700;text-wrap:balance}
 ul{display:flex;gap:18px;list-style:none;padding:0}
 li{flex:1;border:1px solid #2c3848;background:#16202e;border-radius:14px;padding:20px 22px}
 b{display:block;font-size:44px;color:#c4a35a}
