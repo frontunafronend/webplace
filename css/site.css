@@ -589,6 +589,17 @@ html[dir="rtl"] .ticks span { transform: translateX(50%); }
 .arch-flow .node:nth-of-type(2) { border-color: var(--accent); }
 .node-name { font-weight: 700; color: var(--heading); font-size: 0.95rem; }
 .node-role { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.arch-wrap + .arch-wrap { margin-top: 1rem; }
+.arch-flow.pipe {
+  grid-template-columns: repeat(4, minmax(0, 1fr) 1.6rem) minmax(0, 1fr);
+  align-items: stretch;
+}
+.pipe .arrow { align-self: center; }
+@media (max-width: 980px) {
+  .arch-flow.pipe { grid-template-columns: minmax(0, 1fr); }
+  .pipe .arrow { width: 2px; height: 1.4rem; margin: 0 auto; }
+  .pipe .arrow::after { inset-inline-end: auto; top: auto; bottom: -1px; left: -4px; border: 5px solid transparent; border-top: 7px solid var(--accent); border-bottom: 0; }
+}
 
 /* ---------- projects, skills, certs ---------- */
 

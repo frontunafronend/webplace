@@ -11,7 +11,7 @@ import { icon } from "./icons.mjs";
 const H2 = (ic, inner) => `<h2 class="h-ic"><span class="badge">${icon(ic)}</span><span>${inner}</span></h2>`;
 const KPI_ICONS = ["code", "users", "globe", "zap", "shieldCheck", "rocket"];
 const COMPANY_ICONS = { hub: { h: "shield", tiles: ["monitor", "sparkles", "gauge", "bug"] }, bank: { h: "bank", tiles: ["refresh", "layers", "shieldCheck", "gauge"] } };
-const FRONTUNA_ICONS = ["users", "box", "code", "server"];
+const FRONTUNA_ICONS = ["users", "box", "sparkles", "server"];
 const NODE_ICONS = { Vercel: "cloud", "Google Cloud Run": "server", "Neon PostgreSQL": "database", Paddle: "card", Resend: "send", "Vercel Blob": "box" };
 const PROJECT_ICONS = ["globe", "layers"];
 const SKILL_ICONS = ["code", "sparkles", "check", "server", "team"];
@@ -21,7 +21,7 @@ const tileIcon = (name) => `<span class="tile-ic">${icon(name)}</span>`;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const BUILD_DATE = new Date();
-const ASSET_V = "6"; // bump to bust caches for css/js
+const ASSET_V = "7"; // bump to bust caches for css/js
 
 // ---------- text helpers ----------
 
@@ -345,6 +345,7 @@ function frontuna(lang) {
   const F = P.frontuna;
   const A = F.architecture;
   const node = (n) => `<div class="node"><span class="node-ic">${icon(NODE_ICONS[n.name])}</span><p class="node-name" dir="ltr">${esc(n.name)}</p><p class="node-role">${html(n.role, lang)}</p></div>`;
+  const step = (s) => `<div class="node"><span class="node-ic">${icon(s.icon)}</span><p class="node-name">${html(s.name, lang)}</p><p class="node-role">${html(s.role, lang)}</p></div>`;
   return `
     <section class="sec" id="frontuna" data-title="${attr(U.nav.frontuna, lang)}">
       ${H2("rocket", html(U.frontuna.h, lang))}
@@ -357,6 +358,12 @@ function frontuna(lang) {
         <div class="arch" role="img" aria-label="${attr(U.frontuna.archAria, lang)}">
           <div class="arch-flow">${A.flow.map(node).join('<span class="arrow" aria-hidden="true"></span>')}</div>
           <div class="arch-side">${A.side.map(node).join("")}</div>
+        </div>
+      </figure>
+      <figure class="chart arch-wrap">
+        <h3>${html(U.frontuna.pipeH, lang)}</h3>
+        <div class="arch" role="img" aria-label="${attr(U.frontuna.pipeAria, lang)}">
+          <div class="arch-flow pipe">${F.pipeline.map(step).join('<span class="arrow" aria-hidden="true"></span>')}</div>
         </div>
       </figure>
     </section>`;
