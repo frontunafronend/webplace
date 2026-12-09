@@ -496,6 +496,7 @@ html[lang="he"] .hero h1 { letter-spacing: -0.01em; font-weight: 800; line-heigh
 }
 .hl-lead { display: inline-block; margin-bottom: 0.2rem; font-size: 1.45em; font-weight: 800; font-stretch: 115%; letter-spacing: -0.01em; color: var(--signal); }
 html[lang="he"] .hl-lead { letter-spacing: 0; font-stretch: 100%; }
+.hero-tag { margin-top: 0.9rem; max-width: 46ch; font-size: clamp(0.98rem, 1.25vw, 1.1rem); line-height: 1.5; color: var(--ink-2); }
 .hero-stack { display: grid; gap: 0.55rem; margin-top: 1.75rem; }
 .hs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .hs-k { min-width: 6.25rem; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--ink-3); }

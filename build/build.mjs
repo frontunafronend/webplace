@@ -15,7 +15,7 @@ import { icon } from "./icons.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const BUILD_DATE = new Date();
-const ASSET_V = "12"; // bump to bust caches for css/js
+const ASSET_V = "13"; // bump to bust caches for css/js
 const D = U.ds;
 const REV = `${BUILD_DATE.getFullYear()}.${String(BUILD_DATE.getMonth() + 1).padStart(2, "0")}`;
 const GROUP_CODES = ["FE", "AI", "QA", "FS", "WW"];
@@ -223,6 +223,7 @@ function cover(lang) {
         <div class="hero-in">
           <h1><span class="h1-in">${html(id.name, lang)}</span></h1>
           <p class="headline"><span class="hl-lead">${html(id.headline, lang).replace(" · ", "</span><br/>")}</p>
+          <p class="hero-tag">${html(id.tagline, lang)}</p>
           <div class="hero-stack">
             <p class="hs-row"><span class="hs-k">${html(U.stackFront, lang)}</span>${stackList(P.heroStack.front)}</p>
             <p class="hs-row"><span class="hs-k">${html(U.stackBack, lang)}</span>${stackList(P.heroStack.back)}</p>

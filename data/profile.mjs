@@ -40,6 +40,11 @@ export const profile = {
       "AI Architect\u00a0\u00b7 Senior Front-End & Full-Stack Developer",
       "ארכיטקט AI · מפתח פרונט-אנד ו-Full-Stack בכיר"
     ),
+    /** One line under the headline: architect who also builds. */
+    tagline: t(
+      "Designs AI-native products and builds them end to end, from architecture to production.",
+      "מתכנן מוצרי AI-Native ובונה אותם מקצה לקצה, מהארכיטקטורה ועד הייצור."
+    ),
     /** Small note shown after the headline in the hero (not in the CV header line). */
     headlineNote: t("Angular · React · Node.js · PostgreSQL", "[[Angular · React · Node.js · PostgreSQL]]"),
     location: t("Tel Aviv, Israel", "תל אביב, ישראל"),
