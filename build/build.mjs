@@ -15,7 +15,7 @@ import { icon } from "./icons.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const BUILD_DATE = new Date();
-const ASSET_V = "10"; // bump to bust caches for css/js
+const ASSET_V = "11"; // bump to bust caches for css/js
 const D = U.ds;
 const REV = `${BUILD_DATE.getFullYear()}.${String(BUILD_DATE.getMonth() + 1).padStart(2, "0")}`;
 const GROUP_CODES = ["FE", "AI", "QA", "FS", "WW"];
