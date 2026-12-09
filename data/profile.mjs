@@ -37,8 +37,8 @@ export const profile = {
   identity: {
     name: t("Amir Cabili", "אמיר קבילי"),
     headline: t(
-      "Senior Front-End & Full-Stack Developer\u00a0· AI-Native Product Architecture",
-      "מפתח פרונט-אנד ו-Full-Stack בכיר\u00a0· ארכיטקטורת מוצר AI-Native"
+      "AI Architect\u00a0\u00b7 Senior Front-End & Full-Stack Developer",
+      "ארכיטקט AI · מפתח פרונט-אנד ו-Full-Stack בכיר"
     ),
     /** Small note shown after the headline in the hero (not in the CV header line). */
     headlineNote: t("Angular · React · Node.js · PostgreSQL", "[[Angular · React · Node.js · PostgreSQL]]"),
@@ -665,7 +665,7 @@ export const ui = {
     citizenship: t("Citizenship", "אזרחות"),
   },
   meta: {
-    title: t("Amir Cabili — Senior Front-End & Full-Stack Developer · Angular · Node.js · AI", "אמיר קבילי — מפתח פרונט-אנד ו-Full-Stack בכיר · Angular · Node.js · AI"),
+    title: t("Amir Cabili — AI Architect · Senior Front-End & Full-Stack Developer · Angular · Node.js", "אמיר קבילי — ארכיטקט AI · מפתח פרונט-אנד ו-Full-Stack בכיר · Angular · Node.js"),
     description: t(
       "Senior front-end and full-stack developer. 9+ years of production Angular for cybersecurity, fintech and banking. Node.js, Express, PostgreSQL, AI-native product architecture. Tel Aviv.",
       "מפתח פרונט-אנד ו-Full-Stack בכיר. ‏9+ שנות Angular בייצור (מ-AngularJS ועד Angular 22) בסייבר, פינטק ובנקאות. Node.js, ‏Express ו-PostgreSQL. ארכיטקטורת מוצר AI-Native. תל אביב."
