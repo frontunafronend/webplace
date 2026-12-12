@@ -15,7 +15,8 @@ import { icon } from "./icons.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const BUILD_DATE = new Date();
-const ASSET_V = "13"; // bump to bust caches for css/js
+const ASSET_V = "14"; // bump to bust caches for css/js
+const GA_ID = "G-Q8BS0L75HM"; // Google Analytics 4 property for webplace.co.il
 const D = U.ds;
 const REV = `${BUILD_DATE.getFullYear()}.${String(BUILD_DATE.getMonth() + 1).padStart(2, "0")}`;
 const GROUP_CODES = ["FE", "AI", "QA", "FS", "WW"];
@@ -102,6 +103,28 @@ const section = (id, lang, body, extra = "") => `
 
 // ---------- head + header ----------
 
+/**
+ * Google Analytics 4. gtag.js loads only on the production domain, so local previews and
+ * Vercel preview deployments never send data; there, every event is logged to the console
+ * as "[ga]" instead. Interaction events (CV download, contact, sections, FAQ...) live in js/analytics.js.
+ */
+function analyticsHead(lang) {
+  return `<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function (h) {
+      if (!/(^|\\.)webplace\\.co\\.il$/.test(h)) { window.GA_DEBUG = true; return; }
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=${GA_ID}";
+      document.head.appendChild(s);
+    })(location.hostname);
+    gtag("js", new Date());
+    gtag("set", "user_properties", { site_lang: "${lang}" });
+    gtag("config", "${GA_ID}", { content_group: "${lang}", site_lang: "${lang}", allow_ad_personalization_signals: false });
+  </script>`;
+}
+
 function head(lang) {
   const he = lang === "he";
   const url = he ? `${SITE}/he/` : `${SITE}/`;
@@ -155,6 +178,7 @@ function head(lang) {
   <link rel="preload" href="/images/hero.webp" as="image" type="image/webp" fetchpriority="high"/>
   <link rel="stylesheet" href="/css/site.css?v=${ASSET_V}"/>
   <script>document.documentElement.classList.add("js")</script>
+  ${analyticsHead(lang)}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>`;
 }
@@ -657,6 +681,7 @@ ${CONTRACT}${header(lang)}
   </footer>
   <button type="button" class="to-top" id="to-top" aria-label="${attr(U.topAria, lang)}">${icon("arrowUp")}</button>
   <script src="/js/site.js?v=${ASSET_V}" defer></script>
+  <script src="/js/analytics.js?v=${ASSET_V}" defer></script>
 </body>
 </html>
 `;
