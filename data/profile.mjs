@@ -1,53 +1,34 @@
-// Single source of truth for every fact and number on webplace.co.il.
-// Source: the detailed October CV (old Amir-Cabili-CV-2026.pdf, in git history) plus the full-stack CV that is now the download.
-// Do not add facts that are in neither CV.
+// Single source of truth for every fact on webplace.co.il.
+// Sources: the three December 2026 CV PDFs in this folder, plus facts checked against the Frontuna code.
+// Do not add facts, titles or numbers that are in neither. Unverified metrics were removed on purpose.
+// Years of experience: "12+" is the only count used, because it is the count in all three CVs.
 //
-// Text fields are { en, he }. In Hebrew strings, wrap left-to-right runs that
-// contain arrows or mixed symbols in [[...]] so they render in the right order.
-// Numbers like "500+" and ranges like "8–12" are isolated automatically.
-
-/** @typedef {{ en: string, he: string }} Text */
-/** @typedef {{ value: number, display: string }} Point */
-/**
- * @typedef {Object} ImpactRow
- * @property {Text} label
- * @property {Text} unit        axis/unit description for the row
- * @property {Text} where       company the result comes from
- * @property {Point} before
- * @property {Point} after
- * @property {number} max       scale maximum for this row
- * @property {"higher"|"lower"} better
- */
-/**
- * @typedef {Object} Role
- * @property {string} id
- * @property {Text} company
- * @property {Text} title
- * @property {Text} context
- * @property {string} start     ISO month, e.g. "2024-04"
- * @property {string|null} end  ISO month, or null for present
- * @property {Text} dates
- * @property {string} [url]
- * @property {Text[]} bullets
- */
+// Text fields are { en, he }. In Hebrew strings, wrap left-to-right runs that contain
+// arrows or mixed symbols in [[...]]. Numbers like "12+" are isolated automatically.
 
 const t = (en, he) => ({ en, he });
 
 export const profile = {
   identity: {
     name: t("Amir Cabili", "אמיר קבילי"),
-    headline: t(
-      "AI Architect\u00a0\u00b7 Senior Front-End & Full-Stack Developer",
-      "ארכיטקט AI · מפתח פרונט-אנד ו-Full-Stack בכיר"
+    title: t("Senior Full-Stack & AI Engineer", "מהנדס Full-Stack ו־AI בכיר"),
+    focus: [
+      t("AI Solutions Architecture", "ארכיטקטורת פתרונות AI"),
+      t("Applied AI", "AI יישומי"),
+      t("Cloud Engineering", "הנדסת ענן"),
+    ],
+    description: t(
+      "I design and build end-to-end AI-powered software products, combining modern frontend engineering, scalable APIs, data architecture, cloud infrastructure and intelligent LLM workflows.",
+      "אני מתכנן ובונה מוצרי תוכנה מבוססי AI מקצה לקצה, המשלבים הנדסת פרונט־אנד מודרנית, ממשקי API שנבנו לגדול, ארכיטקטורת נתונים, תשתית ענן ותהליכי LLM חכמים."
     ),
-    /** One line under the headline: architect who also builds. */
-    tagline: t(
-      "Designs AI-native products and builds them end to end, from architecture to production.",
-      "מתכנן מוצרי AI-Native ובונה אותם מקצה לקצה, מהארכיטקטורה ועד הייצור."
+    support: t(
+      "12+ years of software development experience across cybersecurity, fintech and banking. Founder and sole engineer of Frontuna, an AI-powered SaaS platform built from architecture to deployment.",
+      "יותר מ־12 שנות ניסיון בפיתוח תוכנה בעולמות הסייבר, הפינטק והבנקאות. מייסד ומפתח יחיד של Frontuna, פלטפורמת SaaS מבוססת AI שבניתי משלב הארכיטקטורה ועד לפריסה בענן."
     ),
-    /** Small note shown after the headline in the hero (not in the CV header line). */
-    headlineNote: t("Angular · React · Node.js · PostgreSQL", "[[Angular · React · Node.js · PostgreSQL]]"),
     location: t("Tel Aviv, Israel", "תל אביב, ישראל"),
+    availability: t("Open to remote work and relocation", "פתוח לעבודה מרחוק ולרילוקיישן"),
+    languages: t("Hebrew (native), English (full professional)", "עברית (שפת אם), אנגלית (רמה מקצועית מלאה)"),
+    citizenship: t("EU citizen (Poland)", "אזרחות אירופית (פולין)"),
     phone: "+972-54-690-2616",
     phoneHref: "tel:+972546902616",
     email: "amircabili@gmail.com",
@@ -56,613 +37,259 @@ export const profile = {
       github: { url: "https://github.com/amircabili", label: "github.com/amircabili" },
       frontuna: { url: "https://frontuna.com/", label: "frontuna.com" },
     },
-    languages: t("Hebrew (native), English (full professional)", "עברית (שפת אם), אנגלית (רמה מקצועית מלאה)"),
-    citizenship: t("EU citizenship (Poland)", "אזרחות אירופית (פולין)"),
-    cvFile: "Amir-Cabili-AI-Architect-CV-2026.pdf",
     siteUrl: "https://www.webplace.co.il/",
   },
 
-  summary: t(
-    "Senior front-end and full-stack developer with 9+ years of production Angular, from AngularJS to Angular 22, across cybersecurity, fintech and banking (HUB Security, eToro, Discount Bank). Full-stack with Node.js, Express, REST APIs, PostgreSQL and MongoDB. Guided a 4-engineer team and shipped LLM-powered workflows that cut new-screen delivery time by ~30%. Founder of Frontuna.com, an AI-native UI generator for 4 frameworks that I architected and built solo end to end (multi-step LLM pipeline with structured output validation, Angular front end, Node.js/Express API, PostgreSQL), with 500+ users and 5,000+ generations.",
-    "מפתח פרונט-אנד ו-Full-Stack בכיר עם 9+ שנות Angular בייצור, מ-AngularJS ועד Angular 22, בתחומי סייבר, פינטק ובנקאות (HUB Security, eToro, בנק דיסקונט). ‏Full-Stack עם Node.js, ‏Express, ‏REST APIs, ‏PostgreSQL ו-MongoDB. הנחיתי צוות של 4 מהנדסים ומסרתי תהליכי עבודה מבוססי LLM שקיצרו את זמן המסירה של מסך חדש בכ-30%. מייסד Frontuna.com, מחולל ממשקים AI-Native ל-4 פריימוורקים שתכננתי ובניתי לבד מקצה לקצה (צינור LLM רב-שלבי עם ולידציה של פלט מובנה, פרונט-אנד ב-Angular, ‏API ב-Node.js/Express ו-PostgreSQL), עם 500+ משתמשים ו-5,000+ יצירות."
-  ),
-
-  /** Hero stack line: front-end core first, then the full-stack side. All from the CV skills list. */
-  heroStack: {
-    front: ["Angular", "TypeScript", "RxJS", "React", "Next.js"],
-    back: ["Node.js", "Express", "REST APIs", "PostgreSQL", "MongoDB", "Google Cloud Run"],
-  },
-
-  /** Datasheet "Applications" list. Each line restates CV facts; no new claims. */
-  applications: [
-    t("Enterprise Angular platforms in cybersecurity and banking", "פלטפורמות Angular ארגוניות בסייבר ובבנקאות"),
-    t("AI-integrated B2B products: copilots, LLM workflows, output validation", "מוצרי B2B עם AI משולב: קופיילוטים, תהליכי LLM, ולידציה של פלט"),
-    t("High-traffic fintech and marketing web in 20+ languages", "ווב עתיר תנועה לפינטק ולשיווק ב-20+ שפות"),
-    t("SaaS end to end: front end, API, database, billing", "SaaS מקצה לקצה: פרונט-אנד, ‏API, מסד נתונים, חיוב"),
-    t("Incremental migrations from AngularJS to modern Angular", "הגירות הדרגתיות מ-AngularJS ל-Angular מודרני"),
-    t("Hebrew/English products, including right-to-left layouts", "מוצרים בעברית ובאנגלית, כולל פריסה מימין לשמאל"),
-  ],
-
-  /** AI functional block diagram. Every block restates the AI paragraphs below. */
-  aiDiagram: {
-    ui: { name: t("Product UI", "ממשק המוצר"), role: t("Loading, streaming, timeout, retry, human review", "טעינה, סטרימינג, פסק זמן, ניסיון חוזר, ביקורת אנושית") },
-    boundary: { name: t("Secure service boundary", "גבול שירות מאובטח"), role: t("Authentication, rate limits, prompt versioning, response contracts", "אימות, מגבלות קצב, ניהול גרסאות פרומפטים, חוזי תגובה") },
-    model: { name: t("LLM · OpenAI API", "מודל LLM ·‏ OpenAI API"), role: t("Non-deterministic: can be slow, unavailable or unusable", "לא דטרמיניסטי: עלול להיות איטי, לא זמין או לא שמיש") },
-    validate: { name: t("Output validation", "ולידציה של הפלט"), role: t("Model output treated as untrusted input", "פלט המודל מטופל כקלט לא מהימן") },
-    fallback: { name: t("Fallback · non-AI path", "נתיב גיבוי ונתיב בלי AI"), role: t("The product stays usable when the model fails", "המוצר נשאר שמיש כשהמודל נכשל") },
-  },
-
-  /** Headline KPI cards */
-  kpis: [
-    { value: "9+", unit: t("yrs", "שנים"), label: t("Production Angular (AngularJS 1.5 → Angular 22)", "Angular בייצור ([[AngularJS 1.5 → Angular 22]])") },
-    { value: "30M+", unit: t("", ""), label: t("Users on the eToro platform I built for", "משתמשים בפלטפורמת eToro שעבורה פיתחתי") },
-    { value: "60+", unit: t("", ""), label: t("Landing pages shipped in 20+ languages", "דפי נחיתה שנמסרו ב-20+ שפות") },
-    { value: "~30%", unit: t("", ""), label: t("Faster new-screen delivery with AI workflows", "מסירה מהירה יותר של מסך חדש עם תהליכי AI") },
-    { value: "70%", unit: t("", ""), label: t("Front-end test coverage (from ~20%)", "כיסוי בדיקות פרונט-אנד (מכ-20%)") },
-    { value: "500+", unit: t("", ""), label: t("Frontuna users · 5,000+ generations", "משתמשי Frontuna · 5,000+ יצירות") },
-  ],
-
-  /** Chart 1: before → after. Each row has its own scale. */
-  impact: /** @type {ImpactRow[]} */ ([
+  /** The first entry is the default download everywhere on the site. Files are the supplied PDFs, unmodified. */
+  cvs: [
     {
-      label: t("Lighthouse performance", "ביצועי Lighthouse"),
-      unit: t("score, 0–100", "ציון, 0–100"),
-      where: t("eToro", "eToro"),
-      before: { value: 60, display: "~60" },
-      after: { value: 90, display: "90+" },
-      max: 100,
-      better: "higher",
+      file: "Amir-Cabili-Senior-Full-Stack-AI-Engineer-CV-2026.pdf",
+      name: t("Senior Full-Stack & AI Engineer", "מהנדס Full-Stack ו־AI בכיר"),
+      text: t("End-to-end product engineering: Angular and TypeScript, Node.js APIs, PostgreSQL, cloud deployment and LLM features.", "הנדסת מוצר מקצה לקצה: Angular ו־TypeScript, ממשקי API ב־Node.js, בסיס נתונים PostgreSQL, פריסה בענן ויכולות LLM."),
+      for: t("For full-stack, software engineering and AI product roles", "לתפקידי Full-Stack, הנדסת תוכנה ומוצרי AI"),
     },
     {
-      label: t("Front-end test coverage", "כיסוי בדיקות פרונט-אנד"),
-      unit: t("% of code", "% מהקוד"),
-      where: t("HUB Security", "HUB Security"),
-      before: { value: 20, display: "~20%" },
-      after: { value: 70, display: "70%" },
-      max: 100,
-      better: "higher",
+      file: "Amir-Cabili-AI-Solutions-Architect-CV-2026.pdf",
+      name: t("AI Solutions Architect", "ארכיטקט פתרונות AI"),
+      text: t("Architecture, AI application design and integrated systems: service boundaries, data, security and reliability.", "ארכיטקטורה, תכנון יישומי AI ומערכות משולבות: גבולות שירות, נתונים, אבטחה ואמינות."),
+      for: t("For solutions and software architecture roles", "לתפקידי ארכיטקטורת פתרונות ותוכנה"),
     },
     {
-      label: t("Campaign page turnaround", "זמן הקמת דף קמפיין"),
-      unit: t("days", "ימים"),
-      where: t("eToro", "eToro"),
-      before: { value: 5, display: t("~5 days", "כ-5 ימים") },
-      after: { value: 1, display: t("1 day", "יום אחד") },
-      max: 5,
-      better: "lower",
-    },
-    {
-      label: t("New-screen delivery time", "זמן מסירה של מסך חדש"),
-      unit: t("index, before = 100%", "מדד, לפני = 100%"),
-      where: t("HUB Security", "HUB Security"),
-      before: { value: 100, display: "100%" },
-      after: { value: 70, display: t("~70% (−30%)", "כ-70% (‎−30%)") },
-      max: 100,
-      better: "lower",
-    },
-    {
-      label: t("Initial bundle size", "גודל החבילה הראשונית"),
-      unit: t("index, before = 100%", "מדד, לפני = 100%"),
-      where: t("HUB Security", "HUB Security"),
-      before: { value: 100, display: "100%" },
-      after: { value: 75, display: t("~75% (−25%)", "כ-75% (‎−25%)") },
-      max: 100,
-      better: "lower",
-    },
-  ]),
-
-  /** Chart 2: Angular versions shipped, oldest first */
-  angularJourney: [
-    { roleId: "aman", version: "AngularJS 1.5", company: t("Aman · Discount Bank", "Aman · בנק דיסקונט") },
-    { roleId: "aman", version: "Angular 8", company: t("Aman · Discount Bank", "Aman · בנק דיסקונט") },
-    { roleId: "aman", version: "Angular 12", company: t("Aman · Discount Bank", "Aman · בנק דיסקונט") },
-    { roleId: "etoro", version: "Angular 14", company: t("eToro", "eToro") },
-    { roleId: "hub", version: "Angular 20", company: t("HUB Security", "HUB Security") },
-    { roleId: "hub", version: "Angular 22", company: t("HUB Security", "HUB Security") },
-  ],
-
-  /** Chart 2b: React, Next.js & Vue. Only CV-backed milestones, no year counts. */
-  reactJourney: [
-    {
-      tech: "React · Node.js",
-      where: t("MERN certification, Yaniv Arad College", "הסמכת MERN, מכללת יניב ארד"),
-      when: "2023",
-      note: t("Certified Full-Stack Developer: MongoDB, Express, React, Node.js", "מפתח Full-Stack מוסמך: MongoDB, Express, React, Node.js"),
-    },
-    {
-      tech: "React · Vue",
-      where: t("Frontuna", "Frontuna"),
-      when: "2025",
-      note: t("My SaaS generates production components in React and Vue, alongside Angular and Svelte", "ה-SaaS שלי מייצר קומפוננטות לייצור ב-React וב-Vue, לצד Angular ו-Svelte"),
-    },
-    {
-      tech: "Next.js 14",
-      where: t("MammyZone", "MammyZone"),
-      when: "2026",
-      note: t("Full homepage and App Router scaffold with TypeScript, Tailwind and i18n", "דף בית מלא ושלד App Router עם TypeScript, ‏Tailwind ו-i18n"),
+      file: "Amir-Cabili-Applied-AI-FDE-CV-2026.pdf",
+      name: t("Applied AI / Forward-Deployed Engineering", "AI יישומי / Forward-Deployed Engineering"),
+      text: t("Practical AI delivery: integrations, problem solving with product and engineering teams, and end-to-end development.", "יישום AI בשטח: אינטגרציות, פתרון בעיות עם צוותי מוצר והנדסה, ופיתוח מקצה לקצה."),
+      for: t("For applied AI and customer-facing engineering roles", "לתפקידי AI יישומי והנדסה מול לקוחות"),
     },
   ],
 
-  /** Chart 3: years per domain, computed from role dates at build time */
-  domains: [
-    { label: t("Banking", "בנקאות"), detail: t("Aman Group · Discount Bank", "Aman Group · בנק דיסקונט"), roleId: "aman" },
-    { label: t("Fintech", "פינטק"), detail: t("eToro", "eToro"), roleId: "etoro" },
-    { label: t("Cybersecurity", "סייבר"), detail: t("HUB Security", "HUB Security"), roleId: "hub" },
-    { label: t("AI SaaS", "AI SaaS"), detail: t("Frontuna", "Frontuna"), since: t("since 2025", "מאז 2025"), roleId: "frontuna", sinceOnly: true },
+  /** Hero figure: the deployed Frontuna stack, one row per layer. */
+  layers: [
+    { icon: "monitor", name: t("Interface", "ממשק"), tech: "Angular · TypeScript · Vercel" },
+    { icon: "server", name: t("APIs", "ממשקי API"), tech: "Node.js · Express · Google Cloud Run" },
+    { icon: "cpu", name: t("AI", "AI"), tech: t("LLM pipeline · output validation", "צינור LLM · ולידציה של הפלט") },
+    { icon: "database", name: t("Data", "נתונים"), tech: "PostgreSQL · Prisma" },
   ],
 
-  experience: /** @type {Role[]} */ ([
-    {
-      id: "frontuna",
-      company: t("Frontuna.com", "Frontuna.com"),
-      title: t("Founder & Full-Stack Engineer", "מייסד ומהנדס Full-Stack"),
-      context: t("AI-native UI-component & landing-page generator · independent product, freemium SaaS", "מחולל קומפוננטות ודפי נחיתה AI-Native · מוצר עצמאי, SaaS בשיטת freemium"),
-      start: "2025-01",
-      end: null,
-      dates: t("2025 – Present", "2025 – היום"),
-      url: "https://frontuna.com/",
-      bullets: [
-        t(
-          "Built and run a SaaS that turns plain-English prompts into production components for 4 frameworks (React, Angular, Vue, Svelte) — 500+ registered users and 5,000+ generated components.",
-          "בניתי ומפעיל SaaS שהופך הנחיות בשפה פשוטה לקומפוננטות מוכנות לייצור ב-4 פריימוורקים ‏(React, Angular, Vue, Svelte) — 500+ משתמשים רשומים ו-5,000+ קומפוננטות שנוצרו."
-        ),
-        t(
-          "Architected the AI generation engine: a multi-step prompt pipeline with structured output validation, framework-specific post-processing and reliability controls for AI-generated code, plus live sandboxed preview and per-user design memory, raising compile-ready first output to ~90%.",
-          "תכננתי את מנוע היצירה מבוסס ה-AI: צינור פרומפטים רב-שלבי עם ולידציה של פלט מובנה, עיבוד-המשך ייעודי לכל פריימוורק ובקרות אמינות לקוד שנוצר ב-AI, לצד תצוגה מקדימה חיה בסביבה מבודדת וזיכרון עיצוב לכל משתמש, והעליתי את שיעור הפלט הראשון שמתקמפל לכ-90%."
-        ),
-        t(
-          "Kept every model call server-side, behind JWT authentication and per-user usage limits tied to the Paddle billing plans, so the AI layer stays secure and its cost stays predictable.",
-          "כל קריאה למודל רצה בצד השרת, מאחורי אימות JWT ומגבלות שימוש לכל משתמש שמחוברות לתוכניות החיוב ב-Paddle, כך ששכבת ה-AI נשארת מאובטחת והעלות שלה צפויה."
-        ),
-        t(
-          "Architected the full stack solo across 6 managed services — Angular on Vercel, Node/Express/TypeScript on Google Cloud Run, Prisma + Neon PostgreSQL, Paddle billing, Resend, Vercel Blob — at 99.5%+ uptime.",
-          "תכננתי לבד את כל הסטאק על פני 6 שירותים מנוהלים — [[Angular on Vercel, Node/Express/TypeScript on Google Cloud Run, Prisma + Neon PostgreSQL]], חיוב ב-Paddle, ‏Resend, ‏Vercel Blob — בזמינות של 99.5%+."
-        ),
-        t(
-          "Shipped an automated onboarding email sequence; repriced plans (10-generation free tier, annual billing by default) to lift free-to-paid conversion.",
-          "השקתי רצף מיילי קליטה אוטומטי, ותמחרתי מחדש את התוכניות (שכבה חינמית של 10 יצירות, חיוב שנתי כברירת מחדל) כדי להעלות את ההמרה ממשתמש חינמי למשלם."
-        ),
-        t(
-          "Ran go-to-market across 4 channels (Product Hunt, Reddit, Reddit Ads, X) with end-to-end affiliate tracking, using an agentic workflow (Claude Code subagents, hooks, MCP) to ship 100+ releases as a single engineer.",
-          "הובלתי יציאה לשוק ב-4 ערוצים ‏(Product Hunt, Reddit, Reddit Ads, X) עם מעקב שותפים מקצה לקצה, ובעזרת תהליך עבודה אייג׳נטי ‏([[Claude Code subagents, hooks, MCP]]) מסרתי 100+ גרסאות כמהנדס יחיד."
-        ),
-      ],
-    },
-    {
-      id: "hub",
-      company: t("HUB Cyber Security (Hub Security)", "HUB Cyber Security ‏(Hub Security)"),
-      title: t("Senior Front-End Developer · AI Integration", "מפתח פרונט-אנד בכיר · אינטגרציית AI"),
-      context: t("Cybersecurity, B2B enterprise · AI-enabled analyst workflows · Tel Aviv", "סייבר, B2B ארגוני · תהליכי אנליסטים מבוססי AI · תל אביב"),
-      start: "2024-04",
-      end: "2026-08",
-      dates: t("Apr 2024 – Aug 2026", "אפריל 2024 – אוגוסט 2026"),
-      url: "https://hubsecurity.com/",
-      bullets: [
-        t(
-          "Led front-end and AI-integration architecture for 3 B2B security web applications (Angular 20 → 22, TypeScript, Signals, standalone components), guiding a team of 4 engineers through bi-weekly releases.",
-          "הובלתי את ארכיטקטורת הפרונט-אנד ואינטגרציית ה-AI של 3 יישומי ווב לאבטחת מידע ב-B2B ‏([[Angular 20 → 22, TypeScript, Signals, standalone components]]), והנחיתי צוות של 4 מהנדסים בשחרורים דו-שבועיים."
-        ),
-        t(
-          "Designed and shipped a reusable AI-integration layer on the OpenAI API, served through secure back-end services — streaming, prompt versioning, explicit response contracts, fallbacks and output validation — embedded in all 3 applications, automating analyst workflows and cutting manual review time by ~40%.",
-          "תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API, שמוגשת דרך שירותי בק-אנד מאובטחים — סטרימינג, ניהול גרסאות פרומפטים, חוזי תגובה מפורשים, נתיבי גיבוי ובדיקת פלט — ששולבה בכל 3 היישומים, ביצעה אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%."
-        ),
-        t(
-          "Rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing average delivery of a new screen by ~30% across 20+ features.",
-          "הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה הממוצע של מסך חדש בכ-30% על פני 20+ פיצ׳רים."
-        ),
-        t(
-          "Migrated 15+ modules to standalone components and Signals with OnPush change detection, shrinking the initial bundle by ~25% and improving page load by ~35%.",
-          "העברתי 15+ מודולים לקומפוננטות standalone ול-Signals עם OnPush, הקטנתי את החבילה הראשונית בכ-25% ושיפרתי את זמן טעינת העמוד בכ-35%."
-        ),
-        t(
-          "Introduced unit and E2E quality gates in CI, raising front-end test coverage from ~20% to 70% and reducing production UI defects by ~30%.",
-          "הכנסתי שערי איכות של בדיקות יחידה ו-E2E ל-CI, העליתי את כיסוי הבדיקות בפרונט-אנד מכ-20% ל-70% והפחתתי תקלות ממשק בייצור בכ-30%."
-        ),
-        t(
-          "Mentored 3 developers through 30+ code reviews a month and owned front-end architecture decisions (state management, shared component library, LLM integration pattern), partnering with product, design, back-end and security teams on every release.",
-          "הייתי מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות ארכיטקטורת הפרונט-אנד (ניהול מצב, ספריית קומפוננטות משותפת, תבנית אינטגרציית LLM), בשיתוף צוותי מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
-        ),
-      ],
-    },
-    {
-      id: "etoro",
-      company: t("eToro", "eToro"),
-      title: t("Senior Front-End Developer — Marketing Technology", "מפתח פרונט-אנד בכיר — Marketing Technology"),
-      context: t("Global multi-asset trading platform, 30M+ registered users · Tel Aviv", "פלטפורמת מסחר גלובלית במגוון נכסים, 30M+ משתמשים רשומים · תל אביב"),
-      start: "2022-03",
-      end: "2024-03",
-      dates: t("Mar 2022 – Mar 2024", "מרץ 2022 – מרץ 2024"),
-      url: "https://www.etoro.com/",
-      bullets: [
-        t(
-          "Built and optimized 60+ high-traffic landing pages (Angular 14, TypeScript, SCSS) in 20+ languages, raising Lighthouse performance scores from ~60 to 90+ and lifting sign-up conversion by ~15%.",
-          "בניתי ושיפרתי 60+ דפי נחיתה עתירי תנועה ‏(Angular 14, TypeScript, SCSS) ב-20+ שפות, העליתי את ציוני הביצועים ב-Lighthouse מכ-60 ל-90+ והגדלתי את ההמרה להרשמה בכ-15%."
-        ),
-        t(
-          "Created a reusable landing-page and email-template component kit adopted by 10+ regional marketing teams, cutting campaign page turnaround from ~5 days to 1 day.",
-          "יצרתי ערכת קומפוננטות לשימוש חוזר לדפי נחיתה ולתבניות מייל, שאומצה על ידי 10+ צוותי שיווק אזוריים וקיצרה את זמן הקמת דף קמפיין מכ-5 ימים ליום אחד."
-        ),
-        t(
-          "Improved responsiveness and cross-browser support across the company's mobile web platforms, reducing browser-specific bugs by ~40%.",
-          "שיפרתי את הרספונסיביות והתמיכה בדפדפנים שונים בפלטפורמות הווב לנייד של החברה, והפחתתי באגים ספציפיים לדפדפן בכ-40%."
-        ),
-        t(
-          "From 2023, brought AI-assisted development (GitHub Copilot, ChatGPT) into landing-page builds and 20+-language localization, speeding up delivery while keeping generated code under normal code review.",
-          "מ-2023 שילבתי פיתוח בסיוע AI ‏(GitHub Copilot, ChatGPT) בבניית דפי הנחיתה ובלוקליזציה ל-20+ שפות, וזירזתי את המסירה, כשהקוד שנוצר עובר סקירת קוד רגילה."
-        ),
-      ],
-    },
-    {
-      id: "aman",
-      company: t("Aman Group", "Aman Group"),
-      title: t("Senior Web Client Developer", "מפתח צד-לקוח בכיר"),
-      context: t("IT services for Israeli banks, incl. Discount Bank · Tel Aviv", "שירותי IT לבנקים בישראל, כולל בנק דיסקונט · תל אביב"),
-      start: "2017-07",
-      end: "2022-03",
-      dates: t("Jul 2017 – Mar 2022", "יולי 2017 – מרץ 2022"),
-      url: "https://www.aman.co.il/",
-      bullets: [
-        t(
-          "Developed Discount Bank's customer-facing web application, used by hundreds of thousands of customers, across 10+ major releases on AngularJS 1.5 → Angular 8 → Angular 12 and TypeScript.",
-          "פיתחתי את יישום הווב של בנק דיסקונט ללקוחות, המשמש מאות אלפי לקוחות, לאורך 10+ שחרורים מרכזיים על [[AngularJS 1.5 → Angular 8 → Angular 12]] ו-TypeScript."
-        ),
-        t(
-          "Led the AngularJS → Angular migration of 40+ screens with zero critical production incidents, reducing load time by ~30%.",
-          "הובלתי את ההגירה [[AngularJS → Angular]] של 40+ מסכים ללא אף תקלה קריטית בייצור, וקיצרתי את זמן הטעינה בכ-30%."
-        ),
-        t(
-          "Led front-end design and pre-planning of 5 greenfield enterprise web apps, delivering MVPs in 8–12 weeks.",
-          "הובלתי את תכנון הפרונט-אנד והתכנון המקדים של 5 יישומי ווב ארגוניים חדשים, ומסרתי גרסאות MVP תוך 8–12 שבועות."
-        ),
-      ],
-    },
-    {
-      id: "matrix",
-      company: t("Matrix Digital (Matrix Israel)", "Matrix Digital ‏(Matrix Israel)"),
-      title: t("Front-End & Full-Stack Developer", "מפתח פרונט-אנד ו-Full-Stack"),
-      context: t("IT services · Tel Aviv", "שירותי IT · תל אביב"),
-      start: "2016-08",
-      end: "2017-07",
-      dates: t("Aug 2016 – Jul 2017", "אוגוסט 2016 – יולי 2017"),
-      url: "https://www.matrix.co.il/",
-      bullets: [
-        t(
-          "Front-end and full-stack development on the El Al and Pikud HaOref (Home Front Command) websites.",
-          "פיתוח פרונט-אנד ו-Full-Stack באתרים של אל על ופיקוד העורף."
-        ),
-        t(
-          "Delivered 10+ client web projects (HTML/SCSS, JavaScript, Bootstrap, .NET/C# back ends) for enterprise clients.",
-          "מסרתי 10+ פרויקטי ווב ללקוחות ארגוניים ‏([[HTML/SCSS, JavaScript, Bootstrap, .NET/C#]] בצד השרת)."
-        ),
-      ],
-    },
-  ]),
-
-  earlierRoles: t(
-    "Front-End Developer, Ness SES · Web Client Designer/Programmer, Kenes International · Web Developer, Zarmon Goldman DDB",
-    "מפתח פרונט-אנד, Ness SES · מעצב ומתכנת צד-לקוח, Kenes International · מפתח ווב, Zarmon Goldman DDB"
-  ),
-
-  /** The one AI section: user-approved copy (Sep 25), aligned with the CV title. */
   ai: {
-    paragraphs: [
-      t(
-        "At HUB Security I designed AI capabilities as part of the product architecture rather than treating the model as a standalone feature. I integrated OpenAI APIs through secure backend services and designed the surrounding system — prompt workflows, structured model interactions, copilots, AI-assisted UI generation, automation, validation, observability, and resilient user experiences.",
-        "ב-HUB Security עיצבתי יכולות AI כחלק מארכיטקטורת המוצר ולא כמודל שעומד בפני עצמו. שילבתי ממשקי OpenAI דרך שירותי בק-אנד מאובטחים, ועיצבתי את המערכת סביבם — תהליכי פרומפטים, אינטראקציות מובנות עם המודל, קופיילוטים, יצירת ממשק בסיוע AI, אוטומציה, ולידציה, נצפות, וחוויות משתמש עמידות."
-      ),
-      t(
-        "The architecture assumes that AI is non-deterministic and can be slow, unavailable, or return an unusable result. Model calls therefore sit behind controlled service boundaries with authentication, rate limits, validation, error handling, and explicit response contracts. The UI is designed around those realities, with loading, timeout, retry, review, fallback, and non-AI paths where the product requires them.",
-        "הארכיטקטורה מניחה ש-AI אינו דטרמיניסטי, ושהוא יכול להיות איטי, לא זמין, או להחזיר תוצאה שאי אפשר להשתמש בה. לכן קריאות למודל יושבות מאחורי גבולות שירות מבוקרים, עם אימות, מגבלות קצב, ולידציה, טיפול בשגיאות, וחוזי תגובה מפורשים. הממשק מתוכנן סביב המציאות הזו: טעינה, פסק זמן, ניסיון חוזר, ביקורת, נתיב גיבוי, ונתיבים בלי AI כשהמוצר דורש זאת."
-      ),
-      t(
-        "At Frontuna I own the same architecture end to end, as a product: a multi-step prompt pipeline, structured output validation, reliability controls for generated code, sandboxed preview, and authenticated, usage-limited model access tied to billing.",
-        "ב-Frontuna אני אחראי על אותה ארכיטקטורה מקצה לקצה, כמוצר: צינור פרומפטים רב-שלבי, ולידציה של פלט מובנה, בקרות אמינות לקוד שנוצר, תצוגה מקדימה בסביבה מבודדת, וגישה למודל עם אימות ומגבלות שימוש שמחוברות לחיוב."
-      ),
-      t(
-        "My focus is not simply connecting an LLM to an interface. It is designing AI-enabled systems that remain secure, maintainable, observable, and usable in production.",
-        "המיקוד שלי אינו רק חיבור LLM לממשק. זה עיצוב מערכות מונעות AI שנשארות מאובטחות, ניתנות לתחזוקה, נצפות, ושמישות בייצור."
-      ),
+    intro: t(
+      "My focus is applied AI: designing software around language models rather than treating the model as an isolated feature. I work across application architecture, server-side APIs, structured outputs, authentication, data storage, failure handling and user experience.",
+      "המיקוד שלי הוא AI יישומי: תכנון תוכנה סביב מודלי שפה, ולא התייחסות למודל כפיצ׳ר מבודד. אני עובד על ארכיטקטורת היישום, ממשקי API בצד השרת, פלט מובנה, אימות, אחסון נתונים, טיפול בכשלים וחוויית משתמש."
+    ),
+    /** kind: app = deterministic code, model = probabilistic. */
+    flow: [
+      { kind: "app", name: t("Interface", "ממשק"), role: t("Loading, streaming and error states", "מצבי טעינה, סטרימינג ושגיאה") },
+      { kind: "app", name: t("Application API", "API של היישום"), role: t("Authentication, usage limits, prompt assembly", "אימות, מגבלות שימוש, הרכבת פרומפט") },
+      { kind: "model", name: t("Language model", "מודל שפה"), role: t("Can be slow, wrong or unavailable", "עלול להיות איטי, שגוי או לא זמין") },
+      { kind: "app", name: t("Output validation", "ולידציה של הפלט"), role: t("Output treated as untrusted input", "הפלט מטופל כקלט לא מהימן") },
+      { kind: "app", name: t("Product result", "תוצאה במוצר"), role: t("Usable output, or a fallback path", "פלט שמיש, או נתיב גיבוי") },
     ],
-    points: [
-      { title: t("Secure AI service architecture", "ארכיטקטורת שירות AI מאובטחת"), text: t("OpenAI APIs behind authenticated server-side boundaries; credentials and privileged operations never exposed to the browser.", "ממשקי OpenAI מאחורי גבולות שרת מאומתים; אישורים ופעולות מועדפות לעולם לא חשופים בדפדפן.") },
-      { title: t("Prompt systems & orchestration", "מערכות פרומפטים ותזמור"), text: t("Structured prompts, reusable workflows, response contracts, validation, and application logic around model interactions.", "פרומפטים מובנים, תהליכים לשימוש חוזר, חוזי תגובה, ולידציה, ולוגיקת יישום סביב אינטראקציות עם המודל.") },
-      { title: t("AI product & UI architecture", "ארכיטקטורת מוצר וממשק AI"), text: t("Copilots, AI-assisted UI generation, automation, human review, and clear interaction patterns for probabilistic output.", "קופיילוטים, יצירת ממשק בסיוע AI, אוטומציה, ביקורת אנושית, ודפוסי אינטראקציה ברורים לפלט הסתברותי.") },
-      { title: t("Resilience & graceful degradation", "עמידות והתדרדרות מבוקרת"), text: t("Loading, streaming/waiting states, retries, timeouts, invalid or empty responses, service failures, and usable paths when the model is unavailable.", "טעינה, מצבי המתנה/סטרימינג, ניסיונות חוזרים, פסקי זמן, תגובות ריקות או לא תקפות, כשלי שירות, ונתיבים שמישים כשהמודל אינו זמין.") },
-      { title: t("Security & trust boundaries", "גבולות אבטחה ואמון"), text: t("Model output treated as untrusted input, with controlled data flow, output handling, tenant-data protection, and prompt-injection awareness.", "פלט המודל מטופל כקלט לא מהימן, עם זרימת נתונים מבוקרת, טיפול בפלט, הגנה על נתוני דייר, ומודעות להזרקת פרומפטים.") },
-      { title: t("Observability & operational control", "נצפות ובקרה תפעולית"), text: t("Model interactions designed so failures, latency, and unexpected responses can be understood and improved rather than becoming opaque production behavior.", "אינטראקציות עם המודל מתוכננות כך שכשלים, השהיה ותגובות לא צפויות אפשר להבין ולשפר, במקום שיהפכו להתנהגות ייצור אטומה.") },
-      { title: t("AI-assisted engineering", "הנדסה בסיוע AI"), text: t("AI-supported development and UI generation integrated into the engineering workflow, with generated output reviewed, tested, and held to the same quality standards as manually written code.", "פיתוח ויצירת ממשק בסיוע AI משולבים בתהליך ההנדסי, והפלט שנוצר נבדק, נבחן, ועומד באותם תקני איכות כמו קוד שנכתב ידנית.") },
+    pillars: [
+      { title: t("AI application architecture", "ארכיטקטורת יישומי AI"), text: t("Multi-step LLM prompt pipelines, structured output validation, framework-specific post-processing, streaming interactions and fallback patterns, grounded in Frontuna and my enterprise AI integration work.", "צינורות פרומפטים רב־שלביים, ולידציה של פלט מובנה, עיבוד המשך לפי פריימוורק, סטרימינג ותבניות גיבוי, על בסיס Frontuna ועבודת אינטגרציית ה־AI שלי בארגונים.") },
+      { title: t("APIs and data architecture", "ממשקי API וארכיטקטורת נתונים"), text: t("Node.js, Express and TypeScript APIs; PostgreSQL with Prisma; authenticated service boundaries, application data, usage limits and integrations. Google Cloud Run and Vercel are part of the Frontuna deployment.", "ממשקי API ב־Node.js, Express ו־TypeScript; בסיס נתונים PostgreSQL עם Prisma; גבולות שירות מאומתים, נתוני יישום, מגבלות שימוש ואינטגרציות. הפריסה של Frontuna כוללת את Google Cloud Run ואת Vercel.") },
+      { title: t("Reliable product delivery", "מסירת מוצר אמינה"), text: t("Testing, code review, CI/CD, explicit response contracts and resilient user-facing states. I separate deterministic application logic from probabilistic AI output and treat generated output as untrusted input.", "בדיקות, סקירת קוד, CI/CD, חוזי תגובה מפורשים ומצבי ממשק עמידים. אני מפריד בין לוגיקה דטרמיניסטית לפלט AI הסתברותי, ומתייחס לפלט שנוצר כקלט לא מהימן.") },
+    ],
+    /** Evidence matrix. f = Frontuna, h = HUB. Only techniques named in the CVs or found in the Frontuna code. */
+    evidence: [
+      { name: t("Structured output validation", "ולידציה של פלט מובנה"), f: true, h: true },
+      { name: t("Streaming responses", "תגובות בסטרימינג"), f: true, h: true },
+      { name: t("Fallback paths", "נתיבי גיבוי"), f: true, h: true },
+      { name: t("Prompt versioning", "ניהול גרסאות פרומפטים"), f: false, h: true },
+      { name: t("Multi-step prompt pipelines", "צינורות פרומפטים רב־שלביים"), f: true, h: false },
+      { name: t("Framework-specific post-processing", "עיבוד המשך לפי פריימוורק"), f: true, h: false },
+      { name: t("Per-user design memory", "זיכרון עיצוב לכל משתמש"), f: true, h: false },
+      { name: t("Sandboxed preview of generated code", "תצוגה מבודדת של קוד שנוצר"), f: true, h: false },
+    ],
+    learning: [
+      t("Retrieval-augmented generation (RAG)", "יצירה מועשרת באחזור (RAG)"),
+      t("Embeddings and vector search", "ייצוגים וקטוריים (embeddings) וחיפוש וקטורי"),
+      t("Multi-agent architecture and orchestration", "ארכיטקטורה ותזמור של מערכות מרובות סוכנים"),
+      t("AI evaluation and observability", "הערכה ונצפות של מערכות AI"),
+      t("AI infrastructure", "תשתיות AI"),
     ],
   },
-
-  /** "By the numbers" panels per employer. Every value is from the CV bullets. */
-  companyNumbers: [
-    {
-      id: "hub",
-      h: t("HUB Cyber Security by the numbers", "HUB Cyber Security במספרים"),
-      lede: t("Senior Front-End Developer · AI Integration · Apr 2024 – Aug 2026", "מפתח פרונט-אנד בכיר · אינטגרציית AI · אפריל 2024 – אוגוסט 2026"),
-      tiles: [
-        { value: "3", label: t("B2B security web applications I led front-end architecture for", "יישומי ווב לאבטחת מידע ב-B2B שהובלתי בהם את ארכיטקטורת הפרונט-אנד") },
-        { value: "~40%", label: t("less manual review time with the AI-integration layer", "פחות זמן בדיקה ידנית בזכות שכבת אינטגרציית ה-AI") },
-        { value: "~35%", label: t("faster page load after migrating 15+ modules to Signals", "טעינת עמוד מהירה יותר אחרי העברת 15+ מודולים ל-Signals") },
-        { value: "~30%", label: t("fewer production UI defects with CI quality gates", "פחות תקלות ממשק בייצור בזכות שערי איכות ב-CI") },
-      ],
-    },
-    {
-      id: "bank",
-      h: t("Discount Bank by the numbers", "בנק דיסקונט במספרים"),
-      lede: t("Senior Web Client Developer at Aman Group · Jul 2017 – Mar 2022 · customer-facing web app used by hundreds of thousands of customers", "מפתח צד-לקוח בכיר ב-Aman Group · יולי 2017 – מרץ 2022 · יישום ווב ללקוחות המשמש מאות אלפי לקוחות"),
-      tiles: [
-        { value: "10+", label: t("major releases, AngularJS 1.5 → Angular 12", "שחרורים מרכזיים, [[AngularJS 1.5 → Angular 12]]") },
-        { value: "40+", label: t("screens migrated from AngularJS to Angular", "מסכים שהועברו מ-AngularJS ל-Angular") },
-        { value: "0", label: t("critical production incidents during the migration", "תקלות קריטיות בייצור במהלך ההגירה") },
-        { value: "~30%", label: t("faster load time after the migration", "זמן טעינה מהיר יותר אחרי ההגירה") },
-      ],
-    },
-  ],
 
   frontuna: {
-    tiles: [
-      { value: "500+", label: t("registered users", "משתמשים רשומים") },
-      { value: "5,000+", label: t("generated components", "קומפוננטות שנוצרו") },
-      { value: "~90%", label: t("compile-ready first output from the AI pipeline", "מהפלט הראשון של צינור ה-AI מתקמפל מיד") },
-      { value: "99.5%+", label: t("uptime", "זמינות") },
+    oneLine: t("An independently designed and deployed AI-powered developer platform that generates UI components and landing pages from natural-language requests.", "פלטפורמה למפתחים מבוססת AI, שתכננתי ופרסתי באופן עצמאי, המייצרת קומפוננטות ממשק ודפי נחיתה מבקשות בשפה טבעית."),
+    facts: [
+      { k: t("Role", "תפקיד"), v: t("Founder & Sole Engineer", "מייסד ומפתח יחיד") },
+      { k: t("Period", "תקופה"), v: t("2025 – Present", "2025 – היום") },
+      // Checked Dec 2026: the product currently offers Angular and React only. Do not add Vue or Svelte.
+      { k: t("Generates code for", "מייצר קוד עבור"), v: t("Angular and React", "Angular ו־React") },
     ],
-    /** The AI generation pipeline, in order. Every step is from the CV bullets. */
+    problem: t("Developers need a faster way to turn interface ideas into usable, framework-specific components while retaining control over output quality and integration into existing applications.", "מפתחים צריכים דרך מהירה יותר להפוך רעיונות לממשק לקומפוננטות שמישות שמתאימות לפריימוורק שלהם, בלי לוותר על שליטה באיכות הפלט ובשילוב ביישומים קיימים."),
+    solution: t("I designed and built the full product stack, combining an Angular client, a Node.js/Express/TypeScript API, PostgreSQL and an LLM generation pipeline with output validation, framework-specific post-processing and live sandboxed preview.", "תכננתי ובניתי את כל שכבות המוצר: לקוח Angular, שרת API ב־Node.js/Express/TypeScript, בסיס נתונים PostgreSQL וצינור יצירה מבוסס LLM עם ולידציה של הפלט, עיבוד המשך לפי פריימוורק ותצוגה מקדימה חיה בסביבה מבודדת."),
     pipeline: [
-      { icon: "users", name: t("Request", "בקשה"), role: t("Plain-English prompt, JWT-authenticated and checked against plan usage limits", "פרומפט בשפה פשוטה, עם אימות JWT ובדיקה מול מגבלות השימוש בתוכנית") },
-      { icon: "layers", name: t("Prompt pipeline", "צינור פרומפטים"), role: t("Multi-step generation with per-user design memory", "יצירה רב-שלבית עם זיכרון עיצוב לכל משתמש") },
-      { icon: "shieldCheck", name: t("Validation", "ולידציה"), role: t("Structured output checks and reliability controls on generated code", "בדיקות פלט מובנה ובקרות אמינות לקוד שנוצר") },
-      { icon: "code", name: t("Post-processing", "עיבוד-המשך"), role: t("Framework-specific output for React, Angular, Vue and Svelte", "פלט ייעודי ל-React, ‏Angular, ‏Vue ו-Svelte") },
-      { icon: "eye", name: t("Sandboxed preview", "תצוגה מבודדת"), role: t("Live preview in an isolated sandbox", "תצוגה מקדימה חיה בסביבה מבודדת") },
+      { icon: "users", name: t("User request", "בקשת משתמש"), role: t("Plain-language description", "תיאור בשפה פשוטה") },
+      { icon: "monitor", name: t("Angular client", "לקוח Angular"), role: t("Hosted on Vercel", "מתארח ב־Vercel") },
+      { icon: "server", name: t("API", "שרת API"), role: t("JWT authentication and usage check, on Cloud Run", "אימות JWT ובדיקת מגבלת שימוש, ב־Cloud Run") },
+      { icon: "layers", name: t("LLM pipeline", "צינור LLM"), role: t("Multi-step prompts with per-user design memory", "פרומפטים רב־שלביים עם זיכרון עיצוב לכל משתמש") },
+      { icon: "shieldCheck", name: t("Output validation", "ולידציה של הפלט"), role: t("Structure checked before use", "המבנה נבדק לפני שימוש") },
+      { icon: "code", name: t("Post-processing", "עיבוד המשך"), role: t("Adapted to the target framework", "התאמה לפריימוורק היעד") },
+      { icon: "eye", name: t("Sandboxed preview", "תצוגה מבודדת"), role: t("Generated code runs in isolation", "הקוד שנוצר רץ בסביבה מבודדת") },
     ],
-    /** 6 managed services */
-    architecture: {
-      flow: [
-        { name: "Vercel", role: t("Angular front end", "פרונט-אנד ב-Angular") },
-        { name: "Google Cloud Run", role: t("Node / Express / TypeScript API", "API ב-Node / Express / TypeScript") },
-        { name: "Neon PostgreSQL", role: t("data via Prisma", "נתונים דרך Prisma") },
-      ],
-      side: [
-        { name: "Paddle", role: t("billing", "חיוב") },
-        { name: "Resend", role: t("email", "מייל") },
-        { name: "Vercel Blob", role: t("file storage", "אחסון קבצים") },
-      ],
-    },
+    services: [
+      { icon: "database", name: "Neon PostgreSQL", role: t("Application data, through Prisma", "נתוני היישום, דרך Prisma") },
+      { icon: "card", name: "Paddle", role: t("Billing", "חיוב") },
+      { icon: "send", name: "Resend", role: t("Transactional email", "מיילים תפעוליים") },
+      { icon: "box", name: "Vercel Blob", role: t("File storage", "אחסון קבצים") },
+    ],
+    owned: [
+      { title: t("Architecture", "ארכיטקטורה"), text: t("Client, API, data model, AI pipeline and the boundaries between them.", "הלקוח, שרת ה־API, מודל הנתונים, צינור ה־AI והגבולות ביניהם.") },
+      { title: t("Implementation", "מימוש"), text: t("Angular frontend, API services, prompt pipelines, validation and admin workflows.", "פרונט־אנד ב־Angular, שירותי API, צינורות פרומפטים, ולידציה ותהליכי ניהול.") },
+      { title: t("Deployment", "פריסה"), text: t("Vercel and Google Cloud Run, with automated checks and deploys in GitHub Actions.", "סביבות Vercel ו־Google Cloud Run, עם בדיקות ופריסות אוטומטיות ב־GitHub Actions.") },
+      { title: t("Product", "מוצר"), text: t("Billing, email and storage integrations, plus eight developer tools on the same LLM pipeline.", "אינטגרציות חיוב, מייל ואחסון, ועוד שמונה כלים למפתחים על אותו צינור LLM.") },
+    ],
+    next: [
+      t("Retrieval-augmented generation with embeddings, pgvector and cited sources", "יצירה מועשרת באחזור עם embeddings, pgvector וציטוט מקורות"),
+      t("Product-level agents with tool calling and a controlled MCP server", "סוכנים ברמת המוצר עם קריאה לכלים ושרת MCP מבוקר"),
+      t("Queues, when a real workload justifies them", "תורים, כשעומס אמיתי יצדיק אותם"),
+      t("Evaluation datasets that score the quality of generated output", "מערכי הערכה שמדרגים את איכות הפלט שנוצר"),
+    ],
   },
 
-  projects: [
+  stack: [
+    { title: t("Full-stack software architecture", "ארכיטקטורת תוכנה Full-Stack"), text: t("Frontend architecture, server-side services and the contracts between them, from business requirement to working software.", "ארכיטקטורת פרונט־אנד, שירותי שרת והחוזים ביניהם, מדרישה עסקית ועד תוכנה עובדת."), tech: "Angular · TypeScript · Node.js", proof: t("Frontuna end to end; frontend architecture contributions at HUB.", "מוצר Frontuna מקצה לקצה; תרומה לארכיטקטורת הפרונט־אנד ב־HUB.") },
+    { title: t("API design and development", "תכנון ופיתוח API"), text: t("REST APIs with clear integration boundaries and structured response contracts.", "ממשקי REST עם גבולות אינטגרציה ברורים וחוזי תגובה מובנים."), tech: "Node.js · Express · TypeScript", proof: t("The Frontuna API; enterprise API integration at Aman Group.", "שרת ה־API של Frontuna; אינטגרציה עם ממשקי API ארגוניים ב־Aman Group.") },
+    { title: t("Data architecture", "ארכיטקטורת נתונים"), text: t("Relational modelling, migrations and per-user application data.", "מידול רלציוני, מיגרציות ונתוני יישום לכל משתמש."), tech: "PostgreSQL · Prisma · MongoDB", proof: t("Accounts, usage, billing state and design memory in Frontuna. MongoDB from MERN training.", "חשבונות, שימוש, מצב חיוב וזיכרון עיצוב ב־Frontuna. הניסיון ב־MongoDB מגיע מהכשרת MERN.") },
+    { title: t("Cloud deployment", "פריסה בענן"), text: t("Separate frontend and API deployments, automated from the repository.", "פריסות נפרדות לפרונט־אנד ול־API, אוטומטיות מתוך מאגר הקוד."), tech: "Google Cloud Run · Vercel · GitHub Actions", proof: t("Frontuna is deployed this way.", "כך פרוס Frontuna.") },
+    { title: t("Authentication and security", "אימות ואבטחה"), text: t("Authenticated access, usage limits, validated output and isolated execution of generated code.", "גישה מאומתת, מגבלות שימוש, ולידציה של הפלט והרצה מבודדת של קוד שנוצר."), tech: t("JWT · usage limits · sandboxing", "JWT · מגבלות שימוש · סביבה מבודדת"), proof: t("Implemented in Frontuna.", "ממומש ב־Frontuna.") },
+    { title: t("Testing and engineering quality", "בדיקות ואיכות הנדסית"), text: t("Unit and end-to-end tests, code review and CI quality checks.", "בדיקות יחידה וקצה לקצה, סקירת קוד ובדיקות איכות ב־CI."), tech: "Jest · Jasmine/Karma · Playwright", proof: t("Automated tests and CI checks at Frontuna and HUB.", "בדיקות אוטומטיות ובדיקות CI ב־Frontuna וב־HUB.") },
+  ],
+
+  experience: [
     {
-      name: t("MammyZone", "MammyZone"),
-      meta: t("mammyzone.co.il · 2026", "mammyzone.co.il · 2026"),
-      url: "https://mammyzone.co.il/",
-      text: t(
-        "Built the full homepage and a Next.js 14 App Router scaffold with TypeScript, Tailwind and i18n for a consumer startup, using structured AI-assisted (Cursor) delivery.",
-        "בניתי את דף הבית המלא ושלד Next.js 14 App Router עם TypeScript, ‏Tailwind ו-i18n עבור סטארטאפ צרכני, במסירה מובנית בסיוע AI ‏(Cursor)."
-      ),
+      id: "hub", company: t("HUB Cyber Security", "HUB Cyber Security"), title: t("Senior Frontend Developer", "מפתח פרונט־אנד בכיר"), dates: t("Apr 2024 – Sep 2026", "אפריל 2024 – ספטמבר 2026"), field: t("Cybersecurity", "סייבר"), url: "https://hubsecurity.com/",
+      bullets: [
+        t("Developed enterprise cybersecurity applications with Angular, TypeScript, Signals, RxJS and reusable component architecture.", "פיתחתי יישומי סייבר ארגוניים עם Angular, TypeScript, Signals, RxJS וארכיטקטורת קומפוננטות לשימוש חוזר."),
+        t("Integrated OpenAI-powered features into B2B applications, working with backend, product and security engineers on streaming, prompt versioning, fallbacks and output validation.", "שילבתי יכולות מבוססות OpenAI ביישומי B2B, בעבודה עם מהנדסי בק־אנד, מוצר ואבטחה על סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי וולידציה של הפלט."),
+        t("Contributed to frontend architecture, state management, shared components, code review and automated testing.", "תרמתי לארכיטקטורת הפרונט־אנד, לניהול מצב, לקומפוננטות משותפות, לסקירות קוד ולבדיקות אוטומטיות."),
+      ],
     },
     {
-      name: t("Frontuna Developer Toolkit", "Frontuna Developer Toolkit"),
-      meta: t("frontuna.com", "frontuna.com"),
-      url: "https://frontuna.com/",
-      text: t(
-        "8 free developer tools (launch blueprint, competitor-gap and market-gap scanners, idea validator) built on the same LLM pipeline to drive product-led acquisition.",
-        "8 כלים חינמיים למפתחים (תוכנית השקה, סורקי פערים מול מתחרים ופערי שוק, בודק רעיונות) שנבנו על אותו צינור LLM כדי להניע צמיחה מבוססת מוצר."
-      ),
+      id: "etoro", company: t("eToro", "eToro"), title: t("Senior Frontend Developer, Marketing Technology", "מפתח פרונט־אנד בכיר, Marketing Technology"), dates: t("Mar 2022 – Mar 2024", "מרץ 2022 – מרץ 2024"), field: t("Fintech", "פינטק"), url: "https://www.etoro.com/",
+      bullets: [
+        t("Built multilingual web experiences and reusable Angular/TypeScript components for a global fintech platform.", "בניתי חוויות ווב רב־לשוניות וקומפוננטות Angular/TypeScript לשימוש חוזר עבור פלטפורמת פינטק גלובלית."),
+        t("Worked on responsive interfaces, performance, browser compatibility and marketing integrations.", "עבדתי על ממשקים רספונסיביים, ביצועים, תאימות דפדפנים ואינטגרציות שיווק."),
+      ],
+    },
+    {
+      id: "aman", company: t("Aman Group / Discount Bank", "Aman Group / בנק דיסקונט"), title: t("Senior Web Client Developer", "מפתח צד־לקוח בכיר"), dates: t("Jul 2017 – Mar 2022", "יולי 2017 – מרץ 2022"), field: t("Banking", "בנקאות"), url: "https://www.aman.co.il/",
+      bullets: [
+        t("Delivered customer-facing banking web applications for Discount Bank using AngularJS, Angular and TypeScript.", "פיתחתי יישומי ווב בנקאיים ללקוחות בנק דיסקונט עם AngularJS, Angular ו־TypeScript."),
+        t("Contributed to legacy frontend modernization, architecture planning and enterprise API integration.", "תרמתי למודרניזציה של פרונט־אנד ותיק, לתכנון ארכיטקטורה ולאינטגרציה עם ממשקי API ארגוניים."),
+      ],
+    },
+    {
+      id: "matrix", company: t("Matrix Digital", "Matrix Digital"), title: t("Senior Web Client Developer", "מפתח צד־לקוח בכיר"), dates: t("Aug 2016 – Jul 2017", "אוגוסט 2016 – יולי 2017"), field: t("Enterprise web", "ווב ארגוני"), url: "https://www.matrix.co.il/",
+      bullets: [t("Delivered enterprise web interfaces with JavaScript, HTML, SCSS and Bootstrap alongside .NET/C# backend systems.", "פיתחתי ממשקי ווב ארגוניים עם JavaScript, HTML, SCSS ו־Bootstrap לצד מערכות שרת ב־[[.NET/C#]].")],
     },
   ],
+  earlier: t("Frontend Developer, Ness SES; Web Client Designer/Programmer, Kenes International; Web Developer, Zarmon Goldman DDB.", "מפתח פרונט־אנד ב־Ness SES; מעצב ומתכנת צד־לקוח ב־Kenes International; מפתח ווב ב־Zarmon Goldman DDB."),
+  angular: [
+    t("Angular has been my production framework since 2017, and it is still where I am strongest.", "אני עובד עם Angular בייצור מאז 2017, וזה עדיין התחום החזק ביותר שלי."),
+    t("Aman Group: AngularJS and Angular for Discount Bank, including work on moving legacy interfaces to modern Angular.", "בקבוצת Aman: עבודה עם AngularJS ו־Angular עבור בנק דיסקונט, כולל השתתפות במעבר מממשקים ותיקים ל־Angular מודרני."),
+    t("eToro: reusable Angular components for multilingual pages.", "בחברת eToro: קומפוננטות Angular לשימוש חוזר בדפים רב־לשוניים."),
+    t("HUB: modernized applications with standalone components, Signals and OnPush.", "בחברת HUB: מודרניזציה של יישומים עם קומפוננטות standalone, Signals ו־OnPush."),
+    t("Frontuna: the entire product client.", "במוצר Frontuna: כל צד הלקוח."),
+    t("React comes from MERN training (2023), and Next.js from the MammyZone project. I do not count either as years of production experience.", "הידע ב־React מגיע מהכשרת MERN בשנת 2023, והידע ב־Next.js מפרויקט MammyZone. אני לא מציג אותם כשנות ניסיון בייצור."),
+  ],
+
+  project: {
+    name: "MammyZone", when: "2026", url: "https://mammyzone.vercel.app/",
+    text: t("Independent project: a Next.js 14 App Router frontend scaffold and homepage with TypeScript, Tailwind CSS and internationalization.", "פרויקט עצמאי: שלד פרונט־אנד ב־Next.js 14 App Router ודף בית, עם TypeScript, Tailwind CSS ותמיכה בריבוי שפות."),
+  },
 
   skills: [
-    {
-      group: t("Front-End", "פרונט-אנד"),
-      items: ["Angular 8 → 22", "Signals", "Standalone components", "Control flow", "@defer", "OnPush", "TypeScript", "RxJS", "NgRx", "Angular Material", "React", "Next.js", "SCSS", "Tailwind", "Design systems", "WCAG 2.1", "Core Web Vitals"],
-    },
-    {
-      group: t("AI / LLM", "AI / LLM"),
-      items: ["AI product architecture", "OpenAI API", "Prompt engineering & prompt pipelines", "Structured output validation", "Streaming responses", "LLM-powered UI and code generation", "Agentic workflows", "Cursor", "Claude Code (subagents, hooks, MCP)", "GitHub Copilot"],
-    },
-    {
-      group: t("Testing & Quality", "בדיקות ואיכות"),
-      items: ["Jasmine/Karma", "Jest", "Cypress", "Playwright", "Code review", "CI quality gates"],
-    },
-    {
-      group: t("Full-Stack & Cloud", "Full-Stack וענן"),
-      items: ["Node.js", "Express", "REST APIs", "PostgreSQL (Prisma, Neon)", "MongoDB", "Google Cloud Run", "Vercel", "AWS", "Kubernetes", "CI/CD (GitHub Actions, Jenkins)"],
-    },
-    {
-      group: t("Ways of Working", "דרכי עבודה"),
-      items: ["Technical leadership", "Mentoring", "Architecture decisions", "Cross-functional delivery with product, design and security", "Agile/Scrum"],
-    },
+    { group: t("AI engineering", "הנדסת AI"), note: t("Used at Frontuna and HUB", "בשימוש ב־Frontuna וב־HUB"), items: ["OpenAI API", "LLM prompt pipelines", "Structured output validation", "Streaming", "Fallbacks", "Prompt versioning"] },
+    { group: t("Frontend engineering", "הנדסת פרונט־אנד"), note: t("In production since 2017", "בייצור מאז 2017"), items: ["Angular", "TypeScript", "JavaScript", "RxJS", "NgRx", "Signals", "UI architecture", "HTML", "SCSS"] },
+    { group: t("APIs and data", "ממשקי API ונתונים"), note: t("Used at Frontuna; MongoDB and C# from training", "בשימוש ב־Frontuna; הידע ב־MongoDB וב־[[C#]] מהכשרה"), items: ["Node.js", "Express", "REST APIs", "PostgreSQL", "Prisma", "MongoDB", "C#/.NET foundations"] },
+    { group: t("Cloud and product", "ענן ומוצר"), note: t("Used at Frontuna", "בשימוש ב־Frontuna"), items: ["Google Cloud Run", "Vercel", "GitHub Actions", "CI/CD", "JWT", "Paddle", "Resend", "Vercel Blob"] },
+    { group: t("AI-assisted development", "פיתוח בסיוע AI"), note: t("My engineering workflow", "תהליך העבודה שלי"), items: ["Claude Code", "Cursor", "Subagents", "Hooks", "MCP in development workflows"] },
+    { group: t("Testing and quality", "בדיקות ואיכות"), note: t("Used at Frontuna and HUB", "בשימוש ב־Frontuna וב־HUB"), items: ["Jest", "Jasmine/Karma", "Playwright", "Code review", "CI quality checks"] },
+    { group: t("Training and project work", "הכשרה ופרויקטים"), note: t("Not years of production use", "לא שנות עבודה בייצור"), items: ["React (MERN)", "Next.js", "Tailwind CSS"] },
   ],
-
-  certifications: [
-    { title: t("Certified Software Architecture", "הסמכה בארכיטקטורת תוכנה"), school: t("DevOps Experts College", "מכללת DevOps Experts"), year: "2024" },
-    { title: t("Certified Full-Stack Developer, MERN (React & Node.js)", "מפתח Full-Stack מוסמך, MERN ‏(React & Node.js)"), school: t("Yaniv Arad College", "מכללת יניב ארד"), year: "2023" },
-    { title: t("Diploma in Software Development, C# & .NET", "דיפלומה בפיתוח תוכנה, [[C# & .NET]]"), school: t("John Bryce College", "מכללת ג׳ון ברייס"), year: null },
-    { title: t("Management & Computer Science studies", "לימודי ניהול ומדעי המחשב"), school: t("Open University of Israel", "האוניברסיטה הפתוחה"), year: null },
+  education: [
+    { title: t("Software Architecture certification", "הסמכה בארכיטקטורת תוכנה"), school: t("DevOps Experts College", "מכללת DevOps Experts"), year: "2024" },
+    { title: t("Full-Stack Development, MERN", "פיתוח Full-Stack במסלול MERN"), school: t("Yaniv Arad College", "מכללת יניב ארד"), year: "2023" },
+    { title: t("Software Development Diploma, C#/.NET", "דיפלומה בפיתוח תוכנה, [[C#/.NET]]"), school: t("John Bryce College", "מכללת ג׳ון ברייס"), year: "" },
+    { title: t("Management & Computer Science studies", "לימודי ניהול ומדעי המחשב"), school: t("Open University of Israel", "האוניברסיטה הפתוחה"), year: "" },
   ],
 
   faq: [
-    {
-      q: t("Do you work in Angular, React, or both?", "אתה עובד ב-Angular, ב-React או בשניהם?"),
-      a: t(
-        "Angular is my core: 9+ years in production, from AngularJS 1.5 to Angular 22, at Aman Group (Discount Bank), eToro and HUB Security. React and Next.js are my second stack: I am a certified MERN full-stack developer (Yaniv Arad College, 2023), I built the MammyZone homepage on a Next.js 14 App Router scaffold, and Frontuna generates production React components alongside Angular, Vue and Svelte.",
-        "Angular הוא הליבה שלי: 9+ שנים בייצור, מ-AngularJS 1.5 ועד Angular 22, ב-Aman Group ‏(בנק דיסקונט), ב-eToro וב-HUB Security. ‏React ו-Next.js הם הסטאק השני שלי: אני מפתח Full-Stack מוסמך ב-MERN ‏(מכללת יניב ארד, 2023), בניתי את דף הבית של MammyZone על שלד Next.js 14 App Router, ו-Frontuna מייצר קומפוננטות React לייצור לצד Angular, ‏Vue ו-Svelte."
-      ),
-    },
-    {
-      q: t("What does your modern Angular work include?", "מה כוללת עבודת ה-Angular המודרנית שלך?"),
-      a: t(
-        "Signals, standalone components, the new control flow, @defer and OnPush change detection. At HUB I migrated 15+ modules to standalone components and Signals, shrinking the initial bundle by ~25% and improving page load by ~35%. Migrations are incremental, not rewrites: at Aman Group I led the AngularJS → Angular migration of 40+ screens with zero critical production incidents.",
-        "Signals, קומפוננטות standalone, ה-control flow החדש, ‏@defer ו-OnPush. ב-HUB העברתי 15+ מודולים לקומפוננטות standalone ול-Signals, הקטנתי את החבילה הראשונית בכ-25% ושיפרתי את זמן הטעינה בכ-35%. הגירות נעשות בהדרגה ולא בשכתוב: ב-Aman Group הובלתי את ההגירה [[AngularJS → Angular]] של 40+ מסכים ללא אף תקלה קריטית בייצור."
-      ),
-    },
-    {
-      q: t("What does AI integration mean in your work?", "מה המשמעות של אינטגרציית AI בעבודה שלך?"),
-      a: t(
-        "At HUB Security I designed and shipped a reusable AI-integration layer on the OpenAI API — streaming, prompt versioning, fallbacks and output validation — embedded in all 3 applications. It automated analyst workflows and cut manual review time by ~40%. I also rolled out AI-assisted development (Cursor, Claude Code, shared prompt systems) across the team, reducing new-screen delivery time by ~30%. At Frontuna I run the same pattern as a product: a multi-step prompt pipeline with structured output validation, behind authenticated, usage-limited APIs, raising compile-ready first output to ~90%.",
-        "ב-HUB Security תכננתי ומסרתי שכבת אינטגרציית AI לשימוש חוזר מעל OpenAI API — סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי ובדיקת פלט — ששולבה בכל 3 היישומים. היא ביצעה אוטומציה לתהליכי עבודה של אנליסטים וקיצרה את זמן הבדיקה הידנית בכ-40%. בנוסף הטמעתי פיתוח בסיוע AI ‏(Cursor, Claude Code, מערכות פרומפטים משותפות) בכל הצוות, וקיצרתי את זמן המסירה של מסך חדש בכ-30%. ב-Frontuna אני מפעיל את אותה תבנית כמוצר: צינור פרומפטים רב-שלבי עם ולידציה של פלט מובנה, מאחורי ממשקי API עם אימות ומגבלות שימוש, שהעלה את שיעור הפלט הראשון שמתקמפל לכ-90%."
-      ),
-    },
-    {
-      q: t("How do you keep LLM features secure?", "איך שומרים על יכולות LLM מאובטחות?"),
-      a: t(
-        "The browser never holds the API key. Model calls go through an authenticated server-side service with rate limits and an explicit response contract. Model output is treated as untrusted input: validated, encoded, never executed as code. Prompt injection is a known abuse case, and the interface has timeouts and a non-AI path for when the model fails.",
-        "הדפדפן לעולם לא מחזיק את מפתח ה-API. הקריאות למודל עוברות דרך שירות שרת מאומת, עם מגבלות קצב וחוזה תגובה מפורש. פלט המודל מטופל כקלט לא מהימן: עובר ולידציה וקידוד, ולעולם לא מורץ כקוד. הזרקת פרומפטים היא תרחיש שימוש לרעה מוכר, ולממשק יש פסקי זמן ונתיב בלי AI למקרה שהמודל נכשל."
-      ),
-    },
-    {
-      q: t("How do you work with teams and on architecture?", "איך אתה עובד עם צוותים ועל ארכיטקטורה?"),
-      a: t(
-        "At HUB Security I led front-end architecture for 3 B2B applications and guided a team of 4 engineers on bi-weekly releases. I mentored 3 developers through 30+ code reviews a month and owned the front-end decisions — state management, the shared component library and the LLM integration pattern — working with product, design, back-end and security on every release.",
-        "ב-HUB Security הובלתי את ארכיטקטורת הפרונט-אנד של 3 יישומי B2B והנחיתי צוות של 4 מהנדסים בשחרורים דו-שבועיים. הייתי מנטור ל-3 מפתחים דרך 30+ סקירות קוד בחודש, ואחראי על החלטות הפרונט-אנד — ניהול מצב, ספריית הקומפוננטות המשותפת ותבנית אינטגרציית ה-LLM — בשיתוף מוצר, עיצוב, בק-אנד ואבטחה בכל שחרור."
-      ),
-    },
-    {
-      q: t("What testing and CI do you put in place?", "אילו בדיקות ו-CI אתה מטמיע?"),
-      a: t(
-        "Unit and E2E quality gates in CI. At HUB that raised front-end test coverage from ~20% to 70% and reduced production UI defects by ~30%. Tools: Jasmine/Karma, Jest, Cypress and Playwright, plus code review on every change.",
-        "שערי איכות של בדיקות יחידה ו-E2E ב-CI. ב-HUB זה העלה את כיסוי הבדיקות בפרונט-אנד מכ-20% ל-70% והפחית תקלות ממשק בייצור בכ-30%. כלים: Jasmine/Karma, ‏Jest, ‏Cypress ו-Playwright, וסקירת קוד לכל שינוי."
-      ),
-    },
-    {
-      q: t("How do you approach front-end performance?", "איך אתה ניגש לביצועי פרונט-אנד?"),
-      a: t(
-        "Measure first, then fix what the metrics show. At eToro I raised Lighthouse performance on 60+ landing pages from ~60 to 90+, lifting sign-up conversion by ~15%. At HUB, standalone components, Signals and OnPush cut the initial bundle by ~25% and improved page load by ~35%. I track Core Web Vitals throughout.",
-        "קודם מודדים, ואז מתקנים את מה שהמדדים מראים. ב-eToro העליתי את ביצועי Lighthouse ב-60+ דפי נחיתה מכ-60 ל-90+, והגדלתי את ההמרה להרשמה בכ-15%. ב-HUB, קומפוננטות standalone, ‏Signals ו-OnPush הקטינו את החבילה הראשונית בכ-25% ושיפרו את זמן הטעינה בכ-35%. אני עוקב אחרי Core Web Vitals לאורך כל הדרך."
-      ),
-    },
-    {
-      q: t("Do you work in Hebrew and English, including right-to-left layouts?", "אתה עובד בעברית ובאנגלית, כולל פריסה מימין לשמאל?"),
-      a: t(
-        "Yes. Hebrew is my native language and my English is full professional. At eToro I shipped landing pages in 20+ languages, so multilingual and right-to-left layouts are part of how I build, not an afterthought.",
-        "כן. עברית היא שפת האם שלי והאנגלית שלי ברמה מקצועית מלאה. ב-eToro מסרתי דפי נחיתה ב-20+ שפות, כך שפריסות רב-לשוניות ומימין לשמאל הן חלק מהאופן שבו אני בונה, ולא תוספת מאוחרת."
-      ),
-    },
+    { q: t("Are you a frontend or a full-stack engineer?", "אתה מהנדס פרונט־אנד או Full-Stack?"), a: t("Full-stack, with my deepest experience in frontend. My roles in cybersecurity, fintech and banking were frontend roles. At Frontuna I designed, built and deployed every layer: Angular client, Node.js API, PostgreSQL, LLM pipeline and cloud setup.", "מהנדס Full-Stack, כשהניסיון העמוק ביותר שלי הוא בפרונט־אנד. התפקידים שלי בסייבר, בפינטק ובבנקאות היו תפקידי פרונט־אנד. ב־Frontuna תכננתי, בניתי ופרסתי כל שכבה: לקוח Angular, שרת API ב־Node.js, בסיס נתונים PostgreSQL, צינור LLM וסביבת הענן.") },
+    { q: t("Which AI work is in production, and what are you still learning?", "איזו עבודת AI נמצאת בייצור, ומה אתה עדיין לומד?"), a: t("Implemented: LLM prompt pipelines, output validation, streaming and fallbacks, at Frontuna and in B2B applications at HUB. Still learning: RAG, vector search, multi-agent systems, AI evaluation and AI infrastructure. I have not deployed those.", "מה שמימשתי: צינורות פרומפטים, ולידציה של פלט, סטרימינג ונתיבי גיבוי, ב־Frontuna וביישומי B2B ב־HUB. מה שעדיין בלמידה: RAG, חיפוש וקטורי, מערכות מרובות סוכנים, הערכת AI ותשתיות AI. את אלה לא פרסתי.") },
+    { q: t("How do you use AI when you write code?", "איך אתה משתמש ב־AI כשאתה כותב קוד?"), a: t("I work with Claude Code and Cursor, including subagents, hooks and MCP connections. That is my development workflow, not a feature of the products. Generated code goes through review and tests like any other code.", "אני עובד עם Claude Code ועם Cursor, כולל תתי־סוכנים, hooks וחיבורי MCP. זה תהליך הפיתוח שלי, לא יכולת של המוצרים. קוד שנוצר עובר סקירה ובדיקות כמו כל קוד אחר.") },
+    { q: t("Where can you work?", "איפה אתה יכול לעבוד?"), a: t("I am based in Tel Aviv, hold Polish (EU) citizenship, and am open to remote work and relocation. Whether a role can be done from Israel depends on the employer.", "אני גר בתל אביב, בעל אזרחות פולנית (אירופית), ופתוח לעבודה מרחוק ולרילוקיישן. האפשרות לבצע תפקיד מישראל תלויה במעסיק.") },
   ],
+  openTo: ["Senior Full-Stack Engineer", "Senior Software Engineer", "Full-Stack AI Engineer", "AI Product Engineer", "AI Solutions Architect", "Applied AI Engineer", "Forward-Deployed Engineer", "Software Architect"],
 };
 
-/** Interface labels (not facts). */
+/** Interface labels. */
 export const ui = {
-  skip: t("Skip to content", "דלג לתוכן"),
+  skip: t("Skip to content", "דילוג לתוכן"),
   langSwitch: t("עברית", "English"),
   langAria: t("Read this page in Hebrew", "Read this page in English"),
   navAria: t("Page sections", "חלקי העמוד"),
   topAria: t("Back to top", "חזרה למעלה"),
-  cvButton: t("Download CV (PDF)", "הורדת קורות חיים (PDF)"),
-  cvShort: t("CV (PDF)", "קו״ח (PDF)"),
+  cvButton: t("Download CV", "הורדת קורות חיים"),
+  cvCard: t("Download PDF", "הורדת PDF"),
+  cvDefault: t("Main CV", "קורות החיים הראשיים"),
+  viewAi: t("View AI architecture", "לארכיטקטורת AI"),
+  explore: t("Explore Frontuna", "להכיר את Frontuna"),
+  contactMe: t("Contact", "יצירת קשר"),
   emailButton: t("Email me", "שליחת מייל"),
-  mailSubject: t("Hello from webplace.co.il", "פנייה מ-webplace.co.il"),
-  present: t("Present", "היום"),
+  mailSubject: t("Hello from webplace.co.il", "פנייה מ־webplace.co.il"),
+  layersCap: t("The Frontuna stack. I designed, built and deployed every layer.", "השכבות של Frontuna. תכננתי, בניתי ופרסתי כל אחת מהן."),
   nav: {
     cover: t("Overview", "סקירה"),
-    impact: t("Measured characteristics", "מאפיינים מדודים"),
-    story: t("Experience", "ניסיון"),
-    journey: t("Version history", "היסטוריית גרסאות"),
-    numbers: t("Results", "תוצאות"),
-    ai: t("AI architecture", "ארכיטקטורת AI"),
+    ai: t("AI Architecture", "ארכיטקטורת AI"),
     frontuna: t("Frontuna", "Frontuna"),
-    skills: t("Skills pin-out", "מיומנויות"),
-    qa: t("Questions", "שאלות"),
+    stack: t("Full-Stack & Cloud", "Full-Stack וענן"),
+    story: t("Experience", "ניסיון"),
+    skills: t("Skills", "מיומנויות"),
+    cv: t("CV", "קורות חיים"),
     call: t("Contact", "יצירת קשר"),
   },
-  /** Datasheet chrome (labels only, no facts). */
-  ds: {
-    part: "AC-26",
-    doc: t("Datasheet", "דף נתונים"),
-    rev: t("Rev.", "גרסה"),
-    page: t("Page", "עמוד"),
-    toc: t("Contents", "תוכן העניינים"),
-    figure: t("Figure", "איור"),
-    table: t("Table", "טבלה"),
-    features: t("Features", "תכונות"),
-    applications: t("Applications", "יישומים"),
-    description: t("Description", "תיאור"),
-    deviceInfo: t("Device information", "פרטים"),
-    typical: t("Typical application: the Frontuna AI generation pipeline", "יישום טיפוסי: צינור היצירה מבוסס ה-AI של Frontuna"),
-    parameter: t("Parameter", "פרמטר"),
-    conditions: t("Conditions", "תנאים"),
-    scale: t("Scale", "סקאלה"),
-    roleH: t("Roles", "תפקידים"),
-    angularCaption: t("Revision history: Angular versions shipped to production", "היסטוריית גרסאות: גרסאות Angular שנמסרו לייצור"),
-    reactCaption: t("React, Next.js and Vue milestones", "אבני דרך ב-React, ‏Next.js ו-Vue"),
-    colTech: t("Technology", "טכנולוגיה"),
-    colWhere: t("Where", "היכן"),
-    colYear: t("Year", "שנה"),
-    colNote: t("Notes", "הערות"),
-    colValue: t("Value", "ערך"),
-    aiBlockH: t("Functional block diagram", "תרשים בלוקים פונקציונלי"),
-    aiBlockCaption: t("How model calls are wrapped in production", "איך קריאות למודל עטופות בייצור"),
-    aiFeaturesH: t("Feature description", "תיאור יכולות"),
-    keySpecs: t("Key specifications", "מפרט עיקרי"),
-    related: t("Related projects", "פרויקטים קשורים"),
-    pinH: t("Pin configuration", "תצורת פינים"),
-    pinCaption: t("48 skills, grouped by function.", "48 מיומנויות לפי תפקוד."),
-    pinHint: t("Hover or tap a pin or a row to trace it.", "העבירו את העכבר או הקישו על פין או שורה כדי לסמן אותם."),
-    pinIdle: t("48 pins · 5 groups", "48 פינים · 5 קבוצות"),
-    pinWord: t("Pin", "פין"),
-    certCaption: t("Certifications and education", "הסמכות והשכלה"),
-    colCert: t("Certification", "הסמכה"),
-    colSchool: t("Institution", "מוסד"),
-    status: t("Status", "סטטוס"),
-    active: t("Active", "פעיל"),
-    contactCaption: t("Ordering information: how to reach me", "פרטי הזמנה: איך יוצרים קשר"),
-    channel: t("Channel", "ערוץ"),
-    address: t("Address", "כתובת"),
+  ai: {
+    h: t("Engineering AI Systems That Work in Real Applications", "הנדסת מערכות AI שעובדות ביישומים אמיתיים"),
+    cap: t("The pattern I build on: application code surrounds the model on both sides.", "התבנית שעליה אני בונה: קוד היישום עוטף את המודל משני צדדיו."),
+    app: t("Deterministic application code", "קוד יישום דטרמיניסטי"),
+    model: t("Probabilistic model", "מודל הסתברותי"),
+    evH: t("What I have implemented, and where", "מה מימשתי, ואיפה"),
+    tech: t("Technique", "טכניקה"),
+    yes: t("Implemented", "מומש"),
+    no: t("Not claimed", "לא נטען"),
+    learnH: t("Still learning, not deployed", "עדיין בלמידה, לא בייצור"),
+    learnP: t("Areas of ongoing professional development. I have not shipped these to production.", "תחומי התפתחות מקצועית שוטפת. לא העליתי אותם לייצור."),
   },
-  kpiAria: t("Headline numbers", "מספרים מרכזיים"),
-  stackFront: t("Front-end", "פרונט-אנד"),
-  stackBack: t("Full-stack", "פול-סטאק"),
-  impact: {
-    h: t("Measured impact across roles", "השפעה מדודה לאורך התפקידים"),
-    lede: t("Before and after. Each row has its own scale.", "לפני ואחרי. לכל שורה סקאלה משלה."),
-    before: t("Before", "לפני"),
-    after: t("After", "אחרי"),
-    higher: t("higher is better", "גבוה יותר עדיף"),
-    lower: t("lower is better", "נמוך יותר עדיף"),
-    tableCaption: t("Measured impact, before and after", "השפעה מדודה, לפני ואחרי"),
-    colMetric: t("Metric", "מדד"),
-    colWhere: t("Where", "היכן"),
+  frontuna: {
+    h: t("Frontuna: AI-Powered Developer SaaS", "מוצר Frontuna: פלטפורמת SaaS מבוססת AI למפתחים"),
+    problem: t("Problem", "הבעיה"),
+    solution: t("Solution", "הפתרון"),
+    flowH: t("How a request becomes a component", "איך בקשה הופכת לקומפוננטה"),
+    flowCap: t("The deployed request path, in order.", "מסלול הבקשה כפי שהוא פרוס, לפי הסדר."),
+    servicesH: t("Services the API depends on", "שירותים שה־API נשען עליהם"),
+    ownedH: t("What I was responsible for", "על מה הייתי אחראי"),
+    nextH: t("Possible next steps, not built", "צעדים אפשריים, עוד לא נבנו"),
+    visit: t("Visit Frontuna", "לאתר Frontuna"),
+  },
+  stack: {
+    h: t("Full-Stack & Cloud Engineering", "הנדסת Full-Stack וענן"),
+    lede: t("I build the interfaces, services and data layers that make AI-enabled applications usable: frontend architecture, APIs, authentication, validation, database access and integrations across the product lifecycle.", "אני בונה את הממשקים, השירותים ושכבות הנתונים שהופכים יישומי AI לשמישים: ארכיטקטורת פרונט־אנד, ממשקי API, אימות, ולידציה, גישה לנתונים ואינטגרציות לאורך חיי המוצר."),
+    proof: t("Where", "איפה"),
   },
   story: {
-    h: t("Experience", "ניסיון מקצועי"),
+    h: t("Experience", "ניסיון"),
     earlier: t("Earlier roles", "תפקידים קודמים"),
+    angular: t("Angular and frontend depth", "העומק שלי ב־Angular ובפרונט־אנד"),
+    projectH: t("Other project", "פרויקט נוסף"),
   },
-  journey: {
-    h: t("From AngularJS to Angular 22", "מ-AngularJS ועד Angular 22"),
-    lede: t("Angular versions I shipped to production, and where.", "גרסאות Angular שמסרתי לייצור, והיכן."),
-    reactH: t("React, Next.js & Vue", "React, ‏Next.js ו-Vue"),
-    reactLede: t("Where I've built with React, Next.js and Vue.", "היכן בניתי עם React, ‏Next.js ו-Vue."),
-    domainH: t("9+ years across regulated industries", "9+ שנים בתעשיות מפוקחות"),
-    domainLede: t("Years per domain, from role dates.", "שנים לפי תחום, לפי תאריכי התפקידים."),
-    years: t("years", "שנים"),
-    axis: t("Years", "שנים"),
-    tableCaption: t("Years of experience by domain", "שנות ניסיון לפי תחום"),
-    colDomain: t("Domain", "תחום"),
-    colYears: t("Years", "שנים"),
-  },
-  ai: { h: t("AI integrated into product architecture", "AI משולב בארכיטקטורת המוצר") },
-  frontuna: {
-    h: t("Frontuna by the numbers", "Frontuna במספרים"),
-    lede: t("An AI-native UI-component and landing-page generator I architected, built and run on my own.", "מחולל קומפוננטות ודפי נחיתה AI-Native שתכננתי, בניתי ואני מפעיל לבד."),
-    pipeH: t("AI generation pipeline", "צינור היצירה מבוסס ה-AI"),
-    pipeAria: t(
-      "AI generation pipeline: an authenticated, usage-limited plain-English request goes through a multi-step prompt pipeline with per-user design memory, then structured output validation, then framework-specific post-processing for React, Angular, Vue and Svelte, and ends in a live sandboxed preview.",
-      "צינור היצירה מבוסס ה-AI: בקשה בשפה פשוטה, עם אימות ומגבלות שימוש, עוברת בצינור פרומפטים רב-שלבי עם זיכרון עיצוב לכל משתמש, אחר כך ולידציה של פלט מובנה, אחר כך עיבוד-המשך ייעודי ל-React, ‏Angular, ‏Vue ו-Svelte, ומסתיימת בתצוגה מקדימה חיה בסביבה מבודדת."
-    ),
-    archH: t("Architecture: 6 managed services", "ארכיטקטורה: 6 שירותים מנוהלים"),
-    archAria: t(
-      "Architecture diagram: the Angular front end on Vercel calls a Node, Express and TypeScript API on Google Cloud Run, which stores data in Neon PostgreSQL through Prisma and uses Paddle for billing, Resend for email and Vercel Blob for file storage.",
-      "תרשים ארכיטקטורה: פרונט-אנד ב-Angular על Vercel קורא ל-API ב-Node, ‏Express ו-TypeScript על Google Cloud Run, ששומר נתונים ב-Neon PostgreSQL דרך Prisma ומשתמש ב-Paddle לחיוב, ב-Resend למייל וב-Vercel Blob לאחסון קבצים."
-    ),
-    visit: t("Visit frontuna.com", "לאתר frontuna.com"),
-  },
-  projects: { h: t("Selected projects", "פרויקטים נבחרים") },
-  skills: { h: t("Skills", "מיומנויות") },
-  certs: { h: t("Certifications & education", "הסמכות והשכלה") },
-  qa: { h: t("Frequently asked questions", "שאלות נפוצות") },
+  skills: { h: t("Skills", "מיומנויות"), edu: t("Certifications and education", "הסמכות והשכלה") },
+  cv: { h: t("Download the CV that fits the role", "קורות החיים שמתאימים לתפקיד"), lede: t("The same experience, with a different emphasis in each.", "אותו ניסיון, בדגש שונה בכל גרסה.") },
+  qa: { h: t("Common questions", "שאלות נפוצות") },
   call: {
-    h: t("Get in touch", "יצירת קשר"),
-    lede: t("Open to senior front-end, full-stack and AI-integration roles. Tel Aviv, remote-friendly.", "פתוח לתפקידי פרונט-אנד בכיר, Full-Stack ואינטגרציית AI. תל אביב, גם מרחוק."),
+    h: t("Let’s talk about what you are building", "נדבר על מה שאתם בונים"),
+    open: t("Open to these roles", "פתוח לתפקידים האלה"),
     email: t("Email", "מייל"),
     phone: t("Phone", "טלפון"),
     location: t("Location", "מיקום"),
@@ -670,11 +297,8 @@ export const ui = {
     citizenship: t("Citizenship", "אזרחות"),
   },
   meta: {
-    title: t("Amir Cabili — AI Architect · Senior Front-End & Full-Stack Developer · Angular · Node.js", "אמיר קבילי — ארכיטקט AI · מפתח פרונט-אנד ו-Full-Stack בכיר · Angular · Node.js"),
-    description: t(
-      "Senior front-end and full-stack developer. 9+ years of production Angular for cybersecurity, fintech and banking. Node.js, Express, PostgreSQL, AI-native product architecture. Tel Aviv.",
-      "מפתח פרונט-אנד ו-Full-Stack בכיר. ‏9+ שנות Angular בייצור (מ-AngularJS ועד Angular 22) בסייבר, פינטק ובנקאות. Node.js, ‏Express ו-PostgreSQL. ארכיטקטורת מוצר AI-Native. תל אביב."
-    ),
-    ogImageAlt: t("Amir Cabili — Senior Front-End & Full-Stack Developer, AI-native product architecture", "אמיר קבילי — מפתח פרונט-אנד ו-Full-Stack בכיר, ארכיטקטורת מוצר AI-Native"),
+    title: t("Amir Cabili | Senior Full-Stack & AI Engineer", "אמיר קבילי | מהנדס Full-Stack ו־AI בכיר"),
+    description: t("Senior Full-Stack & AI Engineer in Tel Aviv, 12+ years in software. AI products end to end: Angular, Node.js APIs, PostgreSQL, cloud and LLM workflows.", "מהנדס Full-Stack ו־AI בכיר מתל אביב, יותר מ־12 שנות ניסיון. מוצרי AI מקצה לקצה: Angular, ממשקי API ב־Node.js, בסיס נתונים PostgreSQL, ענן ותהליכי LLM."),
+    ogImageAlt: t("Amir Cabili, Senior Full-Stack & AI Engineer", "אמיר קבילי, מהנדס Full-Stack ו־AI בכיר"),
   },
 };

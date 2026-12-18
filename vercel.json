@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/Amir-Cabili-AI-Architect-CV-2026.pdf",
+      "destination": "/Amir-Cabili-Senior-Full-Stack-AI-Engineer-CV-2026.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Amir-Cabili-CV-2026.pdf",
+      "destination": "/Amir-Cabili-Senior-Full-Stack-AI-Engineer-CV-2026.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Amir-Cabili-CV-2026.docx",
+      "destination": "/Amir-Cabili-Senior-Full-Stack-AI-Engineer-CV-2026.pdf",
+      "permanent": false
+    }
+  ]
+}
