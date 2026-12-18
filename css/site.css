@@ -133,6 +133,7 @@ figcaption { margin-top: 1rem; font-size: 0.96rem; color: var(--fg-2); }
 .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; margin-top: 2.75rem; }
 .not-yet { padding: 1.4rem 1.5rem; border: 1px dashed var(--fg-2); border-radius: 4px; }
 .not-yet p { margin-top: 0.6rem; color: var(--fg-2); }
+.not-yet h4 { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 1.05rem; line-height: 1.3; }
 .not-yet ul { display: grid; gap: 0.55rem; margin-top: 0.9rem; }
 :is(.not-yet, .role, .more) li { position: relative; padding-inline-start: 1.1rem; }
 :is(.not-yet, .role, .more) ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.68em; width: 0.4rem; height: 0.4rem; border: 1.5px solid var(--fg-2); border-radius: 50%; }

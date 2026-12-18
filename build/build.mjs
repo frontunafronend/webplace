@@ -12,7 +12,7 @@ import { icon } from "./icons.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const YEAR = new Date().getFullYear();
-const ASSET_V = "16"; // bump to bust caches for css/js/og image
+const ASSET_V = "17"; // bump to bust caches for css/js/og image
 const GA_ID = "G-Q8BS0L75HM"; // Google Analytics 4 property for webplace.co.il
 const MAIN_CV = P.cvs[0];
 
@@ -273,6 +273,8 @@ function frontuna(lang) {
         <aside class="not-yet">
           <h3>${html(L.nextH, lang)}</h3>
           <ul>${F.next.map((x) => `<li>${html(x, lang)}</li>`).join("")}</ul>
+          <h4>${html(L.upcomingH, lang)}</h4>
+          <ul>${F.upcoming.map((x) => `<li>${html(x, lang)}</li>`).join("")}</ul>
         </aside>
       </div>`, " sec-dark");
 }

@@ -145,6 +145,15 @@ export const profile = {
       t("Queues, when a real workload justifies them", "תורים, כשעומס אמיתי יצדיק אותם"),
       t("Evaluation datasets that score the quality of generated output", "מערכי הערכה שמדרגים את איכות הפלט שנוצר"),
     ],
+    // Plans, not experience. When one becomes real work, move it to the evidence table or the skills list.
+    upcoming: [
+      t("Agent-to-agent communication (A2A), alongside MCP", "תקשורת בין סוכנים בפרוטוקול A2A, לצד MCP"),
+      t("Durable agents that resume long tasks after a failure", "סוכנים עמידים שממשיכים משימות ארוכות גם אחרי תקלה"),
+      t("Agent observability: traces, cost and latency for every step", "נצפות לסוכנים: מעקב, עלות וזמן תגובה בכל שלב"),
+      t("Agent identity, permissions and human approval", "זהות והרשאות לסוכנים, עם אישור אנושי"),
+      t("Generative UI, assembled by agents from approved components", "ממשק גנרטיבי שסוכנים בונים מרכיבים מאושרים"),
+      t("Small AI models that run on the user's device", "מודלי AI קטנים שרצים על המכשיר של המשתמש"),
+    ],
   },
 
   stack: [
@@ -158,7 +167,7 @@ export const profile = {
 
   experience: [
     {
-      id: "hub", company: t("HUB Cyber Security", "HUB Cyber Security"), title: t("Senior Frontend Developer", "מפתח פרונט־אנד בכיר"), dates: t("Apr 2024 – Sep 2026", "אפריל 2024 – ספטמבר 2026"), field: t("Cybersecurity", "סייבר"), url: "https://hubsecurity.com/",
+      id: "hub", company: t("HUB Cyber Security", "HUB Cyber Security"), title: t("Senior Full-Stack Developer with UI Expertise, AI Implementer", "מפתח Full-Stack בכיר עם מומחיות UI, מיישם AI"), dates: t("Apr 2024 – Sep 2026", "אפריל 2024 – ספטמבר 2026"), field: t("Cybersecurity", "סייבר"), url: "https://hubsecurity.com/",
       bullets: [
         t("Developed enterprise cybersecurity applications with Angular, TypeScript, Signals, RxJS and reusable component architecture.", "פיתחתי יישומי סייבר ארגוניים עם Angular, TypeScript, Signals, RxJS וארכיטקטורת קומפוננטות לשימוש חוזר."),
         t("Integrated OpenAI-powered features into B2B applications, working with backend, product and security engineers on streaming, prompt versioning, fallbacks and output validation.", "שילבתי יכולות מבוססות OpenAI ביישומי B2B, בעבודה עם מהנדסי בק־אנד, מוצר ואבטחה על סטרימינג, ניהול גרסאות פרומפטים, נתיבי גיבוי וולידציה של הפלט."),
@@ -166,14 +175,14 @@ export const profile = {
       ],
     },
     {
-      id: "etoro", company: t("eToro", "eToro"), title: t("Senior Frontend Developer, Marketing Technology", "מפתח פרונט־אנד בכיר, Marketing Technology"), dates: t("Mar 2022 – Mar 2024", "מרץ 2022 – מרץ 2024"), field: t("Fintech", "פינטק"), url: "https://www.etoro.com/",
+      id: "etoro", company: t("eToro", "eToro"), title: t("Senior Full-Stack Developer with Frontend and UI Expertise, Marketing Technology", "מפתח Full-Stack בכיר עם מומחיות בפרונט־אנד וב־[[UI]], [[Marketing Technology]]"), dates: t("Mar 2022 – Mar 2024", "מרץ 2022 – מרץ 2024"), field: t("Fintech", "פינטק"), url: "https://www.etoro.com/",
       bullets: [
         t("Built multilingual web experiences and reusable Angular/TypeScript components for a global fintech platform.", "בניתי חוויות ווב רב־לשוניות וקומפוננטות Angular/TypeScript לשימוש חוזר עבור פלטפורמת פינטק גלובלית."),
         t("Worked on responsive interfaces, performance, browser compatibility and marketing integrations.", "עבדתי על ממשקים רספונסיביים, ביצועים, תאימות דפדפנים ואינטגרציות שיווק."),
       ],
     },
     {
-      id: "aman", company: t("Aman Group / Discount Bank", "Aman Group / בנק דיסקונט"), title: t("Senior Web Client Developer", "מפתח צד־לקוח בכיר"), dates: t("Jul 2017 – Mar 2022", "יולי 2017 – מרץ 2022"), field: t("Banking", "בנקאות"), url: "https://www.aman.co.il/",
+      id: "aman", company: t("Aman Group / Discount Bank", "Aman Group / בנק דיסקונט"), title: t("Senior Full-Stack Developer with UI Expertise", "מפתח Full-Stack בכיר עם מומחיות UI"), dates: t("Jul 2017 – Mar 2022", "יולי 2017 – מרץ 2022"), field: t("Banking", "בנקאות"), url: "https://www.aman.co.il/",
       bullets: [
         t("Delivered customer-facing banking web applications for Discount Bank using AngularJS, Angular and TypeScript.", "פיתחתי יישומי ווב בנקאיים ללקוחות בנק דיסקונט עם AngularJS, Angular ו־TypeScript."),
         t("Contributed to legacy frontend modernization, architecture planning and enterprise API integration.", "תרמתי למודרניזציה של פרונט־אנד ותיק, לתכנון ארכיטקטורה ולאינטגרציה עם ממשקי API ארגוניים."),
@@ -271,6 +280,7 @@ export const ui = {
     servicesH: t("Services the API depends on", "שירותים שה־API נשען עליהם"),
     ownedH: t("What I was responsible for", "על מה הייתי אחראי"),
     nextH: t("Possible next steps, not built", "צעדים אפשריים, עוד לא נבנו"),
+    upcomingH: t("On my list for 2027", "ברשימה שלי לשנת 2027"),
     visit: t("Visit Frontuna", "לאתר Frontuna"),
   },
   stack: {
