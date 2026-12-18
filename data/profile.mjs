@@ -217,7 +217,7 @@ export const profile = {
 
   faq: [
     { q: t("Are you a frontend or a full-stack engineer?", "אתה מהנדס פרונט־אנד או Full-Stack?"), a: t("Full-stack, with my deepest experience in frontend. My roles in cybersecurity, fintech and banking were frontend roles. At Frontuna I designed, built and deployed every layer: Angular client, Node.js API, PostgreSQL, LLM pipeline and cloud setup.", "מהנדס Full-Stack, כשהניסיון העמוק ביותר שלי הוא בפרונט־אנד. התפקידים שלי בסייבר, בפינטק ובבנקאות היו תפקידי פרונט־אנד. ב־Frontuna תכננתי, בניתי ופרסתי כל שכבה: לקוח Angular, שרת API ב־Node.js, בסיס נתונים PostgreSQL, צינור LLM וסביבת הענן.") },
-    { q: t("Which AI work is in production, and what are you still learning?", "איזו עבודת AI נמצאת בייצור, ומה אתה עדיין לומד?"), a: t("Implemented: LLM prompt pipelines, output validation, streaming and fallbacks, at Frontuna and in B2B applications at HUB. Still learning: RAG, vector search, multi-agent systems, AI evaluation and AI infrastructure. I have not deployed those.", "מה שמימשתי: צינורות פרומפטים, ולידציה של פלט, סטרימינג ונתיבי גיבוי, ב־Frontuna וביישומי B2B ב־HUB. מה שעדיין בלמידה: RAG, חיפוש וקטורי, מערכות מרובות סוכנים, הערכת AI ותשתיות AI. את אלה לא פרסתי.") },
+    { q: t("Which AI work have you implemented, and what is newer for you?", "איזו עבודת AI כבר מימשת, ומה חדש יותר עבורך?"), a: t("Implemented: LLM prompt pipelines, output validation, streaming and fallbacks, at Frontuna and in B2B applications at HUB. Newer, in my first year of work experience: RAG, vector search, multi-agent systems, AI evaluation and AI infrastructure.", "מה שמימשתי: צינורות פרומפטים, ולידציה של פלט, סטרימינג ונתיבי גיבוי, ב־Frontuna וביישומי B2B ב־HUB. תחומים חדשים יותר, שבהם אני בשנת הניסיון הראשונה שלי: RAG, חיפוש וקטורי, מערכות מרובות סוכנים, הערכת AI ותשתיות AI.") },
     { q: t("How do you use AI when you write code?", "איך אתה משתמש ב־AI כשאתה כותב קוד?"), a: t("I work with Claude Code and Cursor, including subagents, hooks and MCP connections. That is my development workflow, not a feature of the products. Generated code goes through review and tests like any other code.", "אני עובד עם Claude Code ועם Cursor, כולל תתי־סוכנים, hooks וחיבורי MCP. זה תהליך הפיתוח שלי, לא יכולת של המוצרים. קוד שנוצר עובר סקירה ובדיקות כמו כל קוד אחר.") },
     { q: t("Where can you work?", "איפה אתה יכול לעבוד?"), a: t("I am based in Tel Aviv, hold Polish (EU) citizenship, and am open to remote work and relocation. Whether a role can be done from Israel depends on the employer.", "אני גר בתל אביב, בעל אזרחות פולנית (אירופית), ופתוח לעבודה מרחוק ולרילוקיישן. האפשרות לבצע תפקיד מישראל תלויה במעסיק.") },
   ],
@@ -259,8 +259,8 @@ export const ui = {
     tech: t("Technique", "טכניקה"),
     yes: t("Implemented", "מומש"),
     no: t("Not claimed", "לא נטען"),
-    learnH: t("Still learning, not deployed", "עדיין בלמידה, לא בייצור"),
-    learnP: t("Areas of ongoing professional development. I have not shipped these to production.", "תחומי התפתחות מקצועית שוטפת. לא העליתי אותם לייצור."),
+    learnH: t("First year of work experience", "שנה ראשונה של ניסיון בעבודה"),
+    learnP: t("Newer AI areas where I am in my first year of work experience.", "תחומי AI חדשים יותר, שבהם אני בשנת הניסיון הראשונה שלי."),
   },
   frontuna: {
     h: t("Frontuna: AI-Powered Developer SaaS", "מוצר Frontuna: פלטפורמת SaaS מבוססת AI למפתחים"),
