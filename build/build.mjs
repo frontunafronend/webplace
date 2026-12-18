@@ -12,7 +12,7 @@ import { icon } from "./icons.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = P.identity.siteUrl.replace(/\/$/, "");
 const YEAR = new Date().getFullYear();
-const ASSET_V = "15"; // bump to bust caches for css/js/og image
+const ASSET_V = "16"; // bump to bust caches for css/js/og image
 const GA_ID = "G-Q8BS0L75HM"; // Google Analytics 4 property for webplace.co.il
 const MAIN_CV = P.cvs[0];
 
@@ -104,7 +104,7 @@ function head(lang) {
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>${title}</title>
   <meta name="description" content="${desc}"/>
-  <meta name="theme-color" content="#0b1d30"/>
+  <meta name="theme-color" content="#04070d"/>
   <link rel="canonical" href="${url}"/>
   <link rel="alternate" hreflang="en" href="${SITE}/"/>
   <link rel="alternate" hreflang="he" href="${SITE}/he/"/>
@@ -129,7 +129,9 @@ function head(lang) {
   <meta name="twitter:image:alt" content="${alt}"/>
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin/>${he ? `
   <link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin/>` : ""}
+  <link rel="preload" href="/images/hero.webp" as="image" type="image/webp" fetchpriority="high"/>
   <link rel="stylesheet" href="/css/site.css?v=${ASSET_V}"/>
+  <link rel="stylesheet" href="/css/dark.css?v=${ASSET_V}"/>
   ${analyticsHead(lang)}
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>`;
@@ -155,8 +157,21 @@ function header(lang) {
   </header>`;
 }
 
+/** Decorative photographs (empty alt). Prompts are in images/*.json. */
+const PLATES = { ai: "wafer", frontuna: "servers", call: "telaviv" };
+const plate = (id) => (PLATES[id] ? `<div class="plate" aria-hidden="true"><img src="/images/${PLATES[id]}.webp" alt="" width="1344" height="576" loading="lazy" decoding="async"/></div>` : "");
+/** Circuit traces over the hero photo, in its own coordinates, running into the chip. */
+function heroMedia() {
+  const paths = [96, 168, 232, 300, 372, 444, 520, 600, 676].map((y0, i) => {
+    const dy = 318 + i * 19 - y0;
+    const d = `M-20 ${y0} H${360 + ((i * 97) % 260)} l${Math.abs(dy)} ${dy} H848`;
+    return `<path class="tr" d="${d}"/><path class="tr-pulse" d="${d}" pathLength="100" style="--i:${i}"/>`;
+  }).join("");
+  return `<div class="hero-media" aria-hidden="true"><img src="/images/hero.webp" alt="" width="1344" height="752" fetchpriority="high" decoding="async"/><svg viewBox="0 0 1344 752" preserveAspectRatio="xMidYMid slice" focusable="false">${paths}</svg></div>`;
+}
+
 const section = (id, lang, body, cls = "") => `
-    <section class="sec${cls}" id="${id}" aria-labelledby="${id}-h">
+    <section class="sec${cls}" id="${id}" aria-labelledby="${id}-h">${id === "cover" ? heroMedia() : plate(id)}
       <div class="wrap">
       ${body}
       </div>
@@ -364,11 +379,11 @@ const og = () => `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 <style>
 @font-face{font-family:A;src:url(../fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#0b1d30;color:#f2f6fa;font-family:A,sans-serif;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.n{font-size:34px;font-weight:600;color:#5fd3c4}
-h1{font-size:84px;line-height:1.02;font-weight:750;letter-spacing:-.025em;margin-top:14px;max-width:1000px}
-.f{font-size:30px;color:#b9c9d9;margin-top:26px}
-.l{display:flex;border-top:2px solid #35506b;padding-top:22px}
+body{width:1200px;height:630px;background:linear-gradient(90deg,rgba(4,7,13,.95),rgba(4,7,13,.8) 50%,rgba(4,7,13,.25)),linear-gradient(180deg,transparent 55%,#04070d),url(../images/hero.webp) center/cover #04070d;color:#eaf0ff;font-family:A,sans-serif;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
+.n{font-size:34px;font-weight:700;color:#eaf0ff}
+h1{font-size:84px;line-height:1.02;font-weight:850;font-stretch:118%;letter-spacing:-.025em;margin-top:14px;max-width:1000px}
+.f{font-size:30px;color:#38e1ff;margin-top:26px}
+.l{display:flex;border-top:2px solid #3d6cff;padding-top:22px}
 .l div{flex:1;font-size:21px;color:#b9c9d9;line-height:1.4;padding-right:18px}
 .l b{display:block;color:#f2f6fa;font-size:25px}
 </style></head><body>

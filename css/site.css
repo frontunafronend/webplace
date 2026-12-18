@@ -257,4 +257,4 @@ details[open] > summary::after { transform: translateY(25%) rotate(225deg); }
   .bar, .to-top, .actions, .skip { display: none; }
   .sec, .sec-dark { --bg: #fff; --fg: #000; --fg-2: #333; --panel: #fff; --rule: #999; --link: #000; padding-block: 1.5rem; }
 }
-.nb { white-space: nowrap; }
+.nb { display: inline !important; white-space: nowrap; }
